@@ -2,7 +2,6 @@ import 'dart:async';
 import 'dart:developer' as developer;
 import 'dart:io';
 
-import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -10,7 +9,6 @@ import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 
 import 'app/dialer_app.dart';
 import 'app/in_call_app.dart';
-import 'core/billing/tips.dart';
 import 'core/crash_reporting.dart';
 import 'core/diagnostics/lag_diagnostics.dart';
 import 'core/prefs/dialer_prefs.dart';
@@ -20,7 +18,6 @@ import 'features/in_call/call_background.dart';
 import 'features/in_call/call_screen_widgets.dart';
 import 'features/recents/call_log.dart';
 import 'features/recents/call_log_repository.dart';
-import 'features/updates/presentation/update_controller.dart';
 import 'theme/one_ui_theme.dart';
 
 /// Main UI: dial pad, recents, contacts.
@@ -59,12 +56,6 @@ Future<void> main() async {
   });
   LagDiagnostics.traceFirstFrame();
   runApp(LiquidGlassWidgets.wrap(brightnessResolver: Theme.maybeBrightnessOf, child: const DialerApp()));
-  // Play's update API needs a foreground activity, so ask after the first frame.
-  WidgetsBinding.instance.addPostFrameCallback(
-    (_) => UpdateController.instance.loadPreferences().then((_) => UpdateController.instance.autoCheck()),
-  );
-  // A tip paid later (e.g. in cash) must be consumed within 3 days or Play refunds it.
-  unawaited(Tips.instance.resumePending());
 }
 
 /// The glass package's shaders, loaded once and only when Settings › Glass style is Liquid glass
@@ -87,15 +78,9 @@ Future<void> _followSystemFont() async {
   }
 }
 
-/// Reports show the font name the phone gave and the family the app picked for it.
+/// Local only: nothing about the phone leaves it.
 Future<void> _logSystemFont(String? name) async {
-  try {
-    await crashReportingStarted;
-    await FirebaseCrashlytics.instance.setCustomKey('font_system', name ?? '');
-    await FirebaseCrashlytics.instance.setCustomKey('font_family', OneUITheme.fontFamily);
-  } catch (_) {
-    // Firebase isn't set up (tests, builds without google-services.json).
-  }
+  debugPrint('System font: ${name ?? ''} -> ${OneUITheme.fontFamily}');
 }
 
 void _profileServiceAddress() {

@@ -25,6 +25,15 @@ class Changelog {
 
   static const List<ChangelogEntry> entries = [
     ChangelogEntry(
+      version: '0.1.0',
+      date: 'Dec 2026',
+      changes: [
+        'Prism, a fork of One Dialer: the same dialer with no telemetry and no network access',
+        'Firebase, Crashlytics, Analytics, Play Billing and the update check removed; the app requests no INTERNET permission',
+        'Based on One Dialer by Syed Arham Raza (https://github.com/syedarhamraza/one-dialer)',
+      ],
+    ),
+    ChangelogEntry(
       version: '1.3.2',
       date: 'Dec 2026',
       changes: [
@@ -268,7 +277,6 @@ class Changelog {
         'Fixed the Calls list freezing with a long call history when Hide blocked calls is on',
         'Fixed a crash when a call ends just as you tap a call button',
         'Fixed rare crashes when opening the app, from a phone link, or in a cloned copy of the app',
-        'The app sends anonymous usage statistics (Firebase Analytics, no advertising ID) to help improve it',
         'Performance reports now show how smooth each tap and tab switch was, and can tell when the screen stops responding to touches',
       ],
     ),

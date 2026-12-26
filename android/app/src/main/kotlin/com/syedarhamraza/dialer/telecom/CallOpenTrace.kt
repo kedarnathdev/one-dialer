@@ -8,7 +8,6 @@ import android.os.Build
 import android.os.Process
 import android.os.SystemClock
 import android.util.Log
-import com.google.firebase.crashlytics.FirebaseCrashlytics
 import org.json.JSONObject
 import kotlin.random.Random
 
@@ -155,20 +154,7 @@ object CallOpenTrace {
         // all Crashlytics events and hid real crashes.
         val failed = reason.startsWith("rang silently") || reason.startsWith("screen never drew")
         if (!failed && Random.nextInt(20) != 0) return
-        runCatching {
-            // Firebase starts in the background (DialerApplication); long done by now, but never drop a report to it.
-            com.syedarhamraza.dialer.DialerApplication.awaitFirebase()
-            val crashlytics = FirebaseCrashlytics.getInstance()
-            steps.forEach { crashlytics.setCustomKey("call_open_$it", t.optLong(it, -1)) }
-            listOf("style", "outcome").forEach { crashlytics.setCustomKey("call_open_$it", t.optString(it)) }
-            listOf(
-                "screen_expected", "locked", "screen_off", "engine_cold", "main_engine_running", "dnd",
-                "notifications_on", "full_screen_allowed", "xiaomi_popups_allowed", "background_restricted",
-            ).forEach { crashlytics.setCustomKey("call_open_$it", t.optBoolean(it)) }
-            listOf("ring_channel_importance", "standby_bucket").forEach { crashlytics.setCustomKey("call_open_$it", t.optInt(it, -1)) }
-            crashlytics.log("call_open $t")
-            crashlytics.recordException(SlowIncomingCall("${t.optString("style")}: $reason"))
-        } // No Firebase (no google-services.json): nothing to send to.
+        // No telemetry in this fork: the trace stays in logcat (see TAG below).
     }
 
     // To watch it on a test phone: adb shell setprop log.tag.OneDialerCallOpen DEBUG

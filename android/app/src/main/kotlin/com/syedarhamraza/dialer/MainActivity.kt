@@ -129,6 +129,9 @@ class MainActivity : FlutterActivity() {
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         MainEngine.attached = true
+        // Playing a recording back lives on the main engine: the in-call engine never plays one.
+        RecorderPlayback.attach(applicationContext, flutterEngine.dartExecutor.binaryMessenger)
+        RecorderHelper.attach(applicationContext, flutterEngine.dartExecutor.binaryMessenger)
         flutterEngine.renderer.addIsDisplayingFlutterUiListener(uiShown)
         // The window is new even when the engine isn't: App lock's recents cover goes on again.
         if (AppLock.secure) AppLock.setSecure(this, true)

@@ -3,18 +3,14 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../../app/app_info.dart';
-import '../../app/sideload_warning.dart';
+import '../../app/upstream.dart';
 import '../../core/config/app_version.dart';
 import '../../core/config/changelog.dart';
-import '../../widgets/glow_button.dart';
 import '../../widgets/one_ui_group_card.dart';
 import '../../widgets/one_ui_subpage.dart';
 import '../../widgets/cos_artwork.dart';
 import '../../widgets/version_mark.dart';
 import '../updates/data/update_service.dart';
-import '../updates/presentation/update_controller.dart';
-import 'software_update_screen.dart';
-import '../../app/official_build.dart';
 import '../../l10n/l10n.dart';
 import '../../theme/one_ui_theme.dart';
 
@@ -95,29 +91,6 @@ class _AboutScreenState extends State<AboutScreen> {
                         channel: v != null && v.isPreRelease ? v.channelLabel : null,
                         size: 96,
                       ),
-                      const SizedBox(height: 16),
-                      ListenableBuilder(
-                        listenable: UpdateController.instance,
-                        builder: (context, _) {
-                          final updates = UpdateController.instance;
-                          final update = updates.updateAvailable;
-                          // "Version up to date" only once a check has confirmed it, as ColorOS
-                          // does; lit green only when there's something to get.
-                          return GlowButton(
-                            label: update
-                                ? context.l10n.updateAvailable
-                                : updates.status == UpdateStatus.upToDate
-                                ? context.l10n.versionUpToDate
-                                : context.l10n.checkForUpdates,
-                            busy: updates.status == UpdateStatus.checking,
-                            busyLabel: context.l10n.checking,
-                            lit: update,
-                            height: 44,
-                            fontSize: 15,
-                            onTap: () => SoftwareUpdateScreen.open(context),
-                          );
-                        },
-                      ),
                     ],
                   ),
                 ),
@@ -130,11 +103,7 @@ class _AboutScreenState extends State<AboutScreen> {
           items: [
             row(context.l10n.version, v?.label ?? AppVersion.describe(Changelog.entries.first.version)),
             if (v?.code != null) row(context.l10n.build, '${v!.code}'),
-            if (v != null && _installer != PlayUpdateService.playStoreInstaller)
-              // Not from Play: the row (with its chevron) leads to the official copy.
-              OneUIGroupItem(title: context.l10n.installedFrom, value: _source, onTap: openOfficialVersion)
-            else
-              row(context.l10n.installedFrom, _installer == null && v == null ? null : _source),
+            row(context.l10n.installedFrom, _installer == null ? context.l10n.installedDirectly : _source),
             row(context.l10n.device, _device),
             row(context.l10n.androidVersion, _android),
             if (kDebugMode && BuildInfo.commit.isNotEmpty) row('Commit', BuildInfo.commit),
@@ -161,19 +130,23 @@ class _AboutScreenState extends State<AboutScreen> {
             style: TextStyle(fontSize: 13, color: context.palette.textSecondary),
           ),
         ),
-        // A rebuild signed by someone else keeps the credit (NOTICE, GPL-3.0 section 7).
-        FutureBuilder(
-          future: isOfficialBuild(),
-          builder: (context, official) => official.data != false
-              ? const SizedBox.shrink()
-              : Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
-                  child: Text(
-                    context.l10n.unofficialBuildNotice,
-                    textAlign: TextAlign.center,
-                    style: TextStyle(fontSize: 13, color: context.palette.textSecondary),
-                  ),
-                ),
+        // Attribution required by the upstream NOTICE (GPL-3.0 section 7(b)): the exact string
+        // they specify, plus the statement that this is a modified version (section 7(c)).
+        Padding(
+          padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
+          child: Text(
+            upstreamAttribution,
+            textAlign: TextAlign.center,
+            style: TextStyle(fontSize: 13, color: context.palette.textSecondary),
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
+          child: Text(
+            context.l10n.modifiedBuildNotice,
+            textAlign: TextAlign.center,
+            style: TextStyle(fontSize: 13, color: context.palette.textSecondary),
+          ),
         ),
       ],
     );

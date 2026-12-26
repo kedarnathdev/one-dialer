@@ -1,11 +1,9 @@
 import 'dart:async';
 
-import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../features/recents/call_log.dart' show legacyNumberKey, numberKey;
-import '../crash_reporting.dart' show crashReportingStarted;
 import '../telecom/telecom_bridge.dart';
 
 /// Small app settings: speed dial slots and per-contact default SIM.
@@ -60,11 +58,6 @@ class DialerPrefs {
   Future<bool> effectsSuggested() async => await _prefs.getBool('effects_suggested') ?? false;
 
   Future<void> setEffectsSuggested() => _prefs.setBool('effects_suggested', true);
-
-  /// Whether the one-time "Unofficial build" notice was shown.
-  Future<bool> unofficialNoted() async => await _prefs.getBool('unofficial_noted') ?? false;
-
-  Future<void> setUnofficialNoted() => _prefs.setBool('unofficial_noted', true);
 
   /// Whether the first-run onboarding was shown (or skipped, for people who had the app before it).
   Future<bool> onboarded() async => await _prefs.getBool('onboarded') ?? false;
@@ -467,22 +460,8 @@ class DialerPrefs {
     return level;
   }
 
-  /// Every crash and lag report then shows the chip and the level it was given. Not awaited, so
-  /// it never holds up the first frame.
-  Future<void> _logDevice(Map<String, Object?> pick, String level) async {
-    try {
-      // Firebase starts unawaited, alongside the first frame.
-      await crashReportingStarted;
-      final crashlytics = FirebaseCrashlytics.instance;
-      for (final key in ['soc', 'platform', 'hardware', 'gpu']) {
-        await crashlytics.setCustomKey('device_$key', '${pick[key] ?? ''}');
-      }
-      await crashlytics.setCustomKey('effects_default', level);
-      await crashlytics.setCustomKey('effects_source', '${pick['source'] ?? ''}');
-    } catch (_) {
-      // Firebase isn't set up (tests, builds without google-services.json).
-    }
-  }
+  /// Nothing to log: this fork reports nothing off the device.
+  Future<void> _logDevice(Map<String, Object?> pick, String level) async {}
 
   /// Settings › "Call screen effects": the same levels as [visualEffects], for the call
   /// screen's own engine (which reads it in `inCallMain` and on every resume, never awaited).

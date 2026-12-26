@@ -11,3 +11,9 @@
 -keep class kotlin.coroutines.Continuation { *; }
 -keep class kotlin.coroutines.intrinsics.CoroutineSingletons { *; }
 -keep class kotlin.coroutines.intrinsics.IntrinsicsKt { *; }
+
+# The recorder helper is not referenced from app code at all: adb starts it by name
+# (`app_process ... com.syedarhamraza.dialer.recorder.ShellMain`). Without this keep rule R8
+# deletes it and every arming command fails with ClassNotFoundException, which looks exactly like
+# a broken helper. Names inside it must survive too, since they are printed in that command.
+-keep class com.syedarhamraza.dialer.recorder.ShellMain { *; }

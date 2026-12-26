@@ -6,13 +6,6 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
-// Crashlytics: needs android/app/google-services.json from the Firebase console. Without it the
-// app builds and runs with crash reporting off (Firebase.initializeApp fails and is skipped).
-if (file("google-services.json").exists()) {
-    apply(plugin = "com.google.gms.google-services")
-    apply(plugin = "com.google.firebase.crashlytics")
-}
-
 // Release signing: android/key.properties (never committed) points at the upload keystore.
 // Without it, release builds fall back to the debug key, which Google Play rejects.
 val keystoreProperties = Properties().apply {
@@ -42,7 +35,7 @@ android {
 
     defaultConfig {
         // Play listing id; differs from the Kotlin namespace, which stays com.syedarhamraza.dialer.
-        applicationId = "com.syedarhamraza.onedialer"
+        applicationId = "com.kedarnathdev.prism"
         // 29 = Android 10: RoleManager.ROLE_DIALER and the modern Telecom APIs.
         minSdk = 29
         targetSdk = flutter.targetSdkVersion
@@ -99,8 +92,5 @@ dependencies {
     implementation("androidx.core:core:1.18.0")
     // Formats caller numbers and names a foreign caller's country on the call screen.
     implementation("com.googlecode.libphonenumber:libphonenumber:8.13.50")
-    // CallOpenTrace reports from Kotlin; the BoM firebase_core's plugin uses (its FirebaseSDKVersion).
-    implementation(platform("com.google.firebase:firebase-bom:34.19.0"))
-    implementation("com.google.firebase:firebase-crashlytics")
     testImplementation("junit:junit:4.13.2")
 }

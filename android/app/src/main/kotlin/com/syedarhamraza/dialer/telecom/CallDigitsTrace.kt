@@ -12,7 +12,6 @@ import android.os.SystemClock
 import android.provider.Settings
 import android.telecom.Call
 import android.util.Log
-import com.google.firebase.crashlytics.FirebaseCrashlytics
 import com.syedarhamraza.dialer.DialerApplication
 import com.syedarhamraza.dialer.InCallActivity
 import com.syedarhamraza.dialer.MainEngine
@@ -100,20 +99,7 @@ object CallDigitsTrace {
 
     private fun send(line: String, failure: String? = null) {
         if (Log.isLoggable(TAG, Log.DEBUG)) Log.d(TAG, "$line ${failure ?: ""}")
-        val snapshot = keys.toMap()
-        // Off the main thread: waiting for Firebase to start must never hold up the call screen.
-        firebase.execute {
-            runCatching {
-                DialerApplication.awaitFirebase()
-                val crashlytics = FirebaseCrashlytics.getInstance()
-                crashlytics.log("call_digits $line")
-                if (failure != null) {
-                    snapshot.forEach { (k, v) -> crashlytics.setCustomKey("call_digits_$k", v.toString()) }
-                    crashlytics.log("call_digits $snapshot")
-                    crashlytics.recordException(KeypadDigitsNotShown(failure))
-                }
-            } // No Firebase (no google-services.json): nothing to send to.
-        }
+        // No telemetry in this fork: the trace stays in logcat (see TAG below).
     }
 
     // To watch it on a test phone: adb shell setprop log.tag.OneDialerCallDigits DEBUG

@@ -1,11 +1,13 @@
 import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:flutter/material.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../../core/contacts/contacts_repository.dart';
+import '../../core/recorder/recording_playback.dart';
+import '../../core/recorder/recordings_repository.dart';
 import '../../core/contacts/shown_number.dart';
 import '../../core/haptics/haptics.dart';
 import '../../core/telecom/call_info.dart';
-import '../../core/telecom/telecom_bridge.dart';
 import '../../l10n/l10n.dart';
 import '../../theme/one_ui_theme.dart';
 import '../../widgets/cos_dialog.dart';
@@ -61,13 +63,20 @@ class RecordingsScreen extends StatefulWidget {
 }
 
 class _RecordingsScreenState extends State<RecordingsScreen> {
-  final _telecom = TelecomBridge.instance;
   final _query = TextEditingController();
   final _all = ValueNotifier<List<CallRecording>>(const []);
   final _filter = ValueNotifier(RecordingFilter.all);
 
   /// Null while not selecting.
   final _selected = ValueNotifier<Set<String>?>(null);
+
+  /// The rows on screen are [CallRecording]s, but the files are ours; this is the join between them.
+  Map<String, PrismRecording> _files = const {};
+  int _unreadable = 0;
+
+  /// Attempts that produced no file: said out loud instead of leaving an empty list.
+  List<FailedAttempt> _failures = const [];
+  String? _playing;
   final _menuKeys = <String, GlobalKey>{};
 
   @override
@@ -85,10 +94,56 @@ class _RecordingsScreenState extends State<RecordingsScreen> {
     super.dispose();
   }
 
+  /// Our files, mapped onto the row model the list already draws. Nothing here asks the old
+  /// companion for anything.
   Future<void> _refresh() async {
-    final list = await _telecom.listRecordings();
+    final repo = RecordingsRepository.instance;
+    final files = await repo.list();
+    final list = [
+      for (final f in files)
+        CallRecording(
+          name: f.name,
+          number: f.number,
+          start: f.startedAt,
+          duration: Duration(seconds: f.seconds),
+          bytes: f.bytes,
+          starred: f.starred,
+          title: f.title,
+        ),
+    ];
     await spaceNumbers([for (final r in list) ?r.number]);
-    if (mounted) _all.value = list;
+    if (!mounted) return;
+    setState(() {
+      _files = {for (final f in files) f.name: f};
+      _unreadable = repo.unreadable;
+      _failures = repo.failures;
+      _all.value = list;
+    });
+  }
+
+  /// The file behind a row, for the actions that touch the disk.
+  PrismRecording? _fileFor(CallRecording r) => _files[r.name];
+
+  String _fileNameFor(AppLocalizations l10n, CallRecording r) =>
+      '${r.title ?? ContactsRepository.instance.nameFor(r.number ?? '') ?? r.number ?? l10n.unknown}'
+      ' · ${timeLabel(l10n, r.start)}.wav';
+
+  /// Shares the recording file itself (the sheet also saves it to Files/Drive, which is what
+  /// "Save to phone" used to do through the companion).
+  Future<void> _share(List<CallRecording> list, {required bool saving}) async {
+    final l10n = context.l10n;
+    final files = [for (final r in list) ?_fileFor(r)];
+    if (files.isEmpty) {
+      OneUIToast.show(context, l10n.recordingMissing);
+      return;
+    }
+    await SharePlus.instance.share(
+      ShareParams(
+        files: [for (final r in list) XFile(_fileFor(r)!.file.path, name: _fileNameFor(l10n, r))],
+        fileNameOverrides: [for (final r in list) _fileNameFor(l10n, r)],
+      ),
+    );
+    if (saving && mounted) OneUIToast.show(context, l10n.recordingsSaved(list.length));
   }
 
   List<CallRecording> get _shown =>
@@ -108,22 +163,17 @@ class _RecordingsScreenState extends State<RecordingsScreen> {
       initialValue: r.title ?? '',
       confirmLabel: l10n.save,
     );
-    if (title == null) return;
-    await _telecom.renameRecording(r.name, title);
-    _refresh();
+    if (title == null || !mounted) return;
+    final file = _fileFor(r);
+    if (file == null) {
+      OneUIToast.show(context, l10n.recordingMissing);
+      return;
+    }
+    await RecordingsRepository.instance.rename(file, title);
+    if (mounted) _refresh();
   }
 
-  Future<void> _save(List<CallRecording> list) async {
-    final l10n = context.l10n;
-    var ok = true;
-    for (final r in list) {
-      ok &= await _telecom.exportRecording(
-        r.name,
-        r.title ?? ContactsRepository.instance.nameFor(r.number ?? '') ?? r.number ?? l10n.unknown,
-      );
-    }
-    if (mounted) OneUIToast.show(context, ok ? l10n.recordingsSaved(list.length) : l10n.recordingSaveFailed);
-  }
+  Future<void> _save(List<CallRecording> list) => _share(list, saving: true);
 
   Future<void> _delete(List<CallRecording> list) async {
     final l10n = context.l10n;
@@ -136,10 +186,38 @@ class _RecordingsScreenState extends State<RecordingsScreen> {
     );
     if (!ok) return;
     for (final r in list) {
-      await _telecom.deleteRecording(r.name);
+      final file = _fileFor(r);
+      if (file != null) await RecordingsRepository.instance.delete(file);
     }
     _selected.value = null;
     _refresh();
+  }
+
+  /// Tap plays, tap again stops. A file that will not play says why.
+  Future<void> _play(CallRecording r) async {
+    final l10n = context.l10n;
+    final file = _fileFor(r);
+    if (file == null) {
+      OneUIToast.show(context, l10n.recordingMissing);
+      return;
+    }
+    if (!file.playable) {
+      OneUIToast.show(context, l10n.recordingProblem(file.problem!));
+      return;
+    }
+    if (_playing == r.name) {
+      await RecordingPlayback.stop();
+      if (mounted) setState(() => _playing = null);
+      return;
+    }
+    try {
+      await RecordingPlayback.play(file.file.path);
+      if (mounted) setState(() => _playing = r.name);
+    } on Object catch (e) {
+      if (!mounted) return;
+      setState(() => _playing = null);
+      OneUIToast.show(context, l10n.recordingPlayFailed('$e'));
+    }
   }
 
   void _more(CallRecording r) {
@@ -151,15 +229,22 @@ class _RecordingsScreenState extends State<RecordingsScreen> {
         OneUIFloatingMenuItem(
           label: r.starred ? l10n.unstar : l10n.star,
           icon: r.starred ? Icons.star_rounded : Icons.star_outline_rounded,
-          onTap: () => _telecom.starRecording(r.name, !r.starred).then((_) => _refresh()),
+          onTap: () {
+            final file = _fileFor(r);
+            if (file == null) {
+              OneUIToast.show(context, l10n.recordingMissing);
+              return;
+            }
+            RecordingsRepository.instance.star(file, !r.starred).then((_) => _refresh());
+          },
         ),
         OneUIFloatingMenuItem(label: l10n.rename, icon: Icons.edit_outlined, onTap: () => _rename(r)),
         OneUIFloatingMenuItem(
           label: l10n.share,
           icon: Icons.share_outlined,
-          onTap: () => _telecom.shareRecordings([r.name]),
+          onTap: () => _share([r], saving: false),
         ),
-        OneUIFloatingMenuItem(label: l10n.saveToPhone, icon: Icons.download_rounded, onTap: () => _save([r])),
+        OneUIFloatingMenuItem(label: l10n.saveToPhone, icon: Icons.download_rounded, onTap: () => _share([r], saving: true)),
         OneUIFloatingMenuItem(label: l10n.delete, icon: Icons.delete_outline_rounded, onTap: () => _delete([r])),
       ],
     );
@@ -171,7 +256,20 @@ class _RecordingsScreenState extends State<RecordingsScreen> {
     final contact = r.number == null ? null : ContactsRepository.instance.contactFor(r.number!);
     final minutes = r.duration.inSeconds ~/ 60;
     final length = '$minutes:${(r.duration.inSeconds % 60).toString().padLeft(2, '0')}';
-    final line = [if (r.title != null) r.title!, timeLabel(l10n, r.start), length].join(' · ');
+    final file = _fileFor(r);
+    final problem = file?.problem;
+    final problemText = problem == null ? null : l10n.recordingProblem(problem);
+    final warningText = file?.warning;
+    // The title is the row's own title when it has one; repeating it here cost the width the
+    // source label needs, and that label is how we know which tier recorded the call.
+    final line = [
+      timeLabel(l10n, r.start),
+      length,
+      ?file?.size,
+      ?file?.sourceLabel,
+      ?problemText,
+      ?warningText,
+    ].join(' · ');
     return OneUIGroupItem(
       leading: LetterAvatar(name: contact?.name ?? name, size: 40),
       title: name,
@@ -195,7 +293,7 @@ class _RecordingsScreenState extends State<RecordingsScreen> {
           ),
         ],
       ),
-      onTap: selected != null ? () => _toggle(r) : () => _telecom.openRecording(r.name),
+      onTap: selected != null ? () => _toggle(r) : () => _play(r),
       onLongPress: selected != null
           ? null
           : () {
@@ -267,7 +365,7 @@ class _RecordingsScreenState extends State<RecordingsScreen> {
                     OneUIFloatingActionBarItem(
                       icon: Icons.share_outlined,
                       label: l10n.share,
-                      onTap: () => _telecom.shareRecordings(picked.map((r) => r.name).toList()),
+                      onTap: () => _share(picked, saving: false),
                     ),
                     OneUIFloatingActionBarItem(
                       icon: Icons.download_rounded,
@@ -305,6 +403,25 @@ class _RecordingsScreenState extends State<RecordingsScreen> {
                     ),
                   ),
                 ),
+                if (_failures.isNotEmpty)
+                  SliverToBoxAdapter(
+                    child: OneUIGroupCard(
+                      headerTitle: l10n.recordingNoAudioTitle,
+                      items: [
+                        for (final f in _failures)
+                          OneUIGroupItem(
+                            title: timeLabel(l10n, f.startedAt),
+                            subtitle: l10n.recordingNoAudioBody(f.tried),
+                          ),
+                      ],
+                    ),
+                  ),
+                if (_unreadable > 0)
+                  SliverToBoxAdapter(
+                    child: OneUIGroupCard(
+                      items: [OneUIGroupItem(title: l10n.recordingsUnreadable(_unreadable))],
+                    ),
+                  ),
                 if (shown.isEmpty)
                   SliverToBoxAdapter(
                     child: OneUIGroupCard(

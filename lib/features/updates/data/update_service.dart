@@ -1,12 +1,3 @@
-import 'dart:io';
-
-import 'package:connectivity_plus/connectivity_plus.dart';
-import 'package:flutter/foundation.dart';
-import 'package:flutter/services.dart';
-import 'package:in_app_update/in_app_update.dart' as play;
-
-import '../../../core/telecom/telecom_bridge.dart';
-
 /// What Google Play says about updates for this install.
 enum UpdateCheckResult {
   /// This is the newest version on the user's Play track.
@@ -62,29 +53,6 @@ class AnyNetworkStatus implements NetworkStatus {
 
 /// Wi-Fi or ethernet counts as unmetered. If the plugin fails, assume connected (Play then
 /// says whether it can be reached) but metered.
-class ConnectivityNetworkStatus implements NetworkStatus {
-  @override
-  Future<bool> isConnected() async {
-    try {
-      final results = await Connectivity().checkConnectivity();
-      return results.any((r) => r != ConnectivityResult.none);
-    } catch (_) {
-      return true;
-    }
-  }
-
-  @override
-  Future<bool> onUnmeteredNetwork() async {
-    try {
-      final results = await Connectivity().checkConnectivity();
-      return results.any((r) => r == ConnectivityResult.wifi || r == ConnectivityResult.ethernet);
-    } catch (_) {
-      return false;
-    }
-  }
-}
-
-/// Platform boundary for Google Play in-app updates.
 abstract class UpdateService {
   Future<UpdateCheckResult> check();
 
@@ -131,139 +99,32 @@ class NoopUpdateService implements UpdateService {
 /// Google Play In-App Updates: a background (flexible) download when Play allows one, its
 /// full-screen (immediate) updater otherwise. Needs a foreground activity, so call it after
 /// the first frame, not during startup.
+/// This fork checks no update server and asks Play nothing: it is always "up to date".
 class PlayUpdateService implements UpdateService {
-  /// Package name of the Play Store, the installer of every copy Play can update
-  /// (Production, testing tracks and internal app sharing alike).
+  PlayUpdateService();
+
   static const playStoreInstaller = 'com.android.vending';
 
-  // Play Core install error codes meaning "no Play to update from".
-  static const _notFromPlayCodes = ['-10', '-9', '-3']; // app not owned, Play Store missing, API unavailable
+  /// No installer lookup any more (it was Play's); null means "not known".
+  static Future<String?> installerStore() async => null;
 
-  final bool _isAndroid;
-  final Future<String?> Function() _installer;
-
-  /// Whether the last [check] said Play allows a background download.
-  bool _flexibleAllowed = true;
+  final _noop = NoopUpdateService();
 
   @override
-  int? availableVersionCode;
-
-  PlayUpdateService({@visibleForTesting bool? isAndroid, @visibleForTesting Future<String?> Function()? installer})
-    : _isAndroid = isAndroid ?? Platform.isAndroid,
-      _installer = installer ?? installerStore;
-
-  /// Who updates this copy. Not package_info_plus's `installerStore`: that's the app that started
-  /// the first install, which isn't always Play for a copy Play installed and updates.
-  static Future<String?> installerStore() async {
-    try {
-      return await TelecomBridge.instance.installerPackage();
-    } catch (_) {
-      return null;
-    }
-  }
+  Future<UpdateCheckResult> check() => _noop.check();
 
   @override
-  Future<UpdateCheckResult> check() async {
-    availableVersionCode = null;
-    if (!_isAndroid) return UpdateCheckResult.notFromPlay;
-    // Play answers "no update" for copies it didn't install (e.g. `flutter run`), so ask first.
-    if (await _installer() != playStoreInstaller) return UpdateCheckResult.notFromPlay;
-    try {
-      final info = await play.InAppUpdate.checkForUpdate();
-      _flexibleAllowed = info.flexibleUpdateAllowed;
-      // Arbitrary when there's no update, so only kept when there is.
-      if (info.updateAvailability != play.UpdateAvailability.updateNotAvailable) {
-        availableVersionCode = info.availableVersionCode;
-      }
-      // A background download started earlier (maybe in a previous session) shows up here.
-      switch (info.installStatus) {
-        case play.InstallStatus.downloaded:
-          return UpdateCheckResult.downloaded;
-        case play.InstallStatus.pending || play.InstallStatus.downloading:
-          return UpdateCheckResult.downloading;
-        default:
-          break;
-      }
-      switch (info.updateAvailability) {
-        case play.UpdateAvailability.updateAvailable:
-          return info.flexibleUpdateAllowed || info.immediateUpdateAllowed
-              ? UpdateCheckResult.available
-              : UpdateCheckResult.upToDate;
-        case play.UpdateAvailability.developerTriggeredUpdateInProgress:
-          return UpdateCheckResult.inProgress;
-        case play.UpdateAvailability.updateNotAvailable:
-          return UpdateCheckResult.upToDate;
-        case play.UpdateAvailability.unknown:
-          return UpdateCheckResult.failed;
-      }
-    } on MissingPluginException {
-      return UpdateCheckResult.notFromPlay;
-    } on PlatformException catch (e) {
-      final message = e.message ?? '';
-      if (_notFromPlayCodes.any((code) => message.contains('($code)') || message.startsWith('$code:'))) {
-        return UpdateCheckResult.notFromPlay;
-      }
-      if (kDebugMode) debugPrint('Update check failed: ${e.code} ${e.message}');
-      return UpdateCheckResult.failed;
-    } catch (e) {
-      if (kDebugMode) debugPrint('Update check failed: ${e.runtimeType}');
-      return UpdateCheckResult.failed;
-    }
-  }
+  Future<UpdateInstallResult> installNow() => _noop.installNow();
 
   @override
-  Future<UpdateInstallResult> installNow() async {
-    try {
-      return switch (await play.InAppUpdate.performImmediateUpdate()) {
-        play.AppUpdateResult.success => UpdateInstallResult.started,
-        play.AppUpdateResult.userDeniedUpdate => UpdateInstallResult.declined,
-        play.AppUpdateResult.inAppUpdateFailed => UpdateInstallResult.failed,
-      };
-    } catch (e, stack) {
-      if (kDebugMode) debugPrint('Update install failed: $e\n$stack');
-      return UpdateInstallResult.failed;
-    }
-  }
+  Future<UpdateInstallResult> startDownload() => _noop.startDownload();
 
   @override
-  Future<UpdateInstallResult> startDownload() async {
-    // Some updates (e.g. high priority ones) only allow Play's full-screen flow.
-    if (!_flexibleAllowed) return installNow();
-    try {
-      return switch (await play.InAppUpdate.startFlexibleUpdate()) {
-        play.AppUpdateResult.success => UpdateInstallResult.started,
-        play.AppUpdateResult.userDeniedUpdate => UpdateInstallResult.declined,
-        play.AppUpdateResult.inAppUpdateFailed => UpdateInstallResult.failed,
-      };
-    } catch (e, stack) {
-      if (kDebugMode) debugPrint('Update download failed: $e\n$stack');
-      return UpdateInstallResult.failed;
-    }
-  }
+  Stream<UpdateDownloadState> get downloadStates => _noop.downloadStates;
 
   @override
-  Stream<UpdateDownloadState> get downloadStates => play.InAppUpdate.installUpdateListener
-      .map(
-        (status) => switch (status) {
-          play.InstallStatus.pending => UpdateDownloadState.pending,
-          play.InstallStatus.downloading => UpdateDownloadState.downloading,
-          play.InstallStatus.downloaded => UpdateDownloadState.downloaded,
-          play.InstallStatus.failed => UpdateDownloadState.failed,
-          play.InstallStatus.canceled => UpdateDownloadState.canceled,
-          _ => null,
-        },
-      )
-      .where((state) => state != null)
-      .cast<UpdateDownloadState>();
+  Future<bool> installDownloaded() => _noop.installDownloaded();
 
   @override
-  Future<bool> installDownloaded() async {
-    try {
-      await play.InAppUpdate.completeFlexibleUpdate();
-      return true;
-    } catch (e, stack) {
-      if (kDebugMode) debugPrint('Update install failed: $e\n$stack');
-      return false;
-    }
-  }
+  int? get availableVersionCode => null;
 }

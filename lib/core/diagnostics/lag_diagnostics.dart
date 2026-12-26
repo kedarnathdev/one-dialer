@@ -4,7 +4,6 @@ import 'dart:developer' show Timeline;
 import 'dart:math' show Random;
 import 'dart:ui';
 
-import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -318,36 +317,9 @@ class LagDiagnostics with WidgetsBindingObserver {
   }
 
   @visibleForTesting
+  /// No telemetry: the report is written to the log and goes no further.
   static Future<void> uploadToFirebase(Map<String, dynamic> payload) async {
-    final crashlytics = FirebaseCrashlytics.instance;
-    // The event's information contains its immutable context. Global keys are
-    // engine-prefixed and informational only: another engine cannot overwrite it.
-    final engine = payload['engine'];
-    await crashlytics.setCustomKey('lag_${engine}_report_id', payload['reportId'] as String);
-    await crashlytics.setCustomKey('lag_${engine}_category', payload['category'] as String);
-    final context = payload['context'] as Map<String, dynamic>? ?? {};
-    for (final key in [
-      'screen',
-      'visualEffects',
-      'callEffects',
-      'glassDark',
-      'callGlass',
-      'navStyle',
-      'navGlass',
-      'effectsSaved',
-      'refreshRate',
-    ]) {
-      await crashlytics.setCustomKey('lag_${engine}_$key', context[key] ?? 'unknown');
-    }
-    final category = payload['category'] as String;
-    // The Java main stack, when there is one, stays in the JSON below.
-    await crashlytics.recordError(
-      _LagIncident(category),
-      incidentTrace(category),
-      reason: category,
-      information: [jsonEncode(payload)],
-      fatal: false,
-    );
+    debugPrint('Lag report (local only): ${payload['category']} ${payload['reportId']}');
   }
 
   /// Crashlytics groups issues by stack, so each category gets a trace from its own function.
@@ -436,14 +408,6 @@ class LagDiagnostics with WidgetsBindingObserver {
   }
 }
 
-class _LagIncident implements Exception {
-  const _LagIncident(this.category);
-  final String category;
-  @override
-  String toString() => category;
-}
-
-/// Route names/arguments can contain contact identifiers; record depth only.
 class DiagnosticsNavigatorObserver extends NavigatorObserver {
   final _routes = <Route<dynamic>>[];
   void _update() => LagDiagnostics.instance.routeDepth((_routes.length - 1).clamp(0, 100));

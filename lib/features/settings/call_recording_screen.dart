@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 
 import '../../core/contacts/contacts_repository.dart';
-import '../../core/telecom/call_info.dart';
+import '../../core/recorder/recordings_repository.dart';
 import '../../core/telecom/telecom_bridge.dart';
 import '../../l10n/l10n.dart';
 import '../../theme/one_ui_theme.dart';
@@ -14,6 +14,7 @@ import '../../widgets/cos_dialog.dart';
 import '../../widgets/one_ui_group_card.dart';
 import '../contacts/contact_picker_screen.dart';
 import '../recordings/recordings_screen.dart';
+import 'recorder_arm_card.dart';
 
 /// Settings › Call recording: shown only with One Recorder (the sideloaded companion)
 /// installed. Its setup, the consent notice, auto-record rules, sound and storage.
@@ -26,7 +27,8 @@ class CallRecordingScreen extends StatefulWidget {
 
 class _CallRecordingScreenState extends State<CallRecordingScreen> with WidgetsBindingObserver {
   final _telecom = TelecomBridge.instance;
-  RecorderInfo? _recorder;
+  List<PrismRecording> _files = const [];
+  bool _consented = false;
   int _count = 0;
   final _mode = ValueNotifier<String?>('off');
   final _retention = ValueNotifier<String?>('0');
@@ -65,20 +67,21 @@ class _CallRecordingScreenState extends State<CallRecordingScreen> with WidgetsB
   }
 
   Future<void> _refresh() async {
-    final recorder = await _telecom.getRecorder();
-    final trusted = recorder?.trusted == true;
-    final count = trusted ? (await _telecom.listRecordings()).length : 0;
+    // The recordings are ours, in our folder: the count and the deleting below never ask the
+    // companion, which is not installed on his phone and would answer zero for ever.
+    final files = await RecordingsRepository.instance.list();
+    final count = files.length;
     final prefs = await _telecom.getCallSettings();
-    final settings = trusted ? await _telecom.getRecorderSettings() : const <Object?, Object?>{};
     if (!mounted) return;
     setState(() {
-      _recorder = recorder;
       _count = count;
+      _files = files;
+      _consented = prefs['recordingConsent'] == true;
       _selectedIds = _ids(prefs['recordContacts']);
       _neverIds = _ids(prefs['neverRecord']);
     });
-    _mode.value = recorder?.autoRecordMode ?? 'off';
-    _retention.value = '${settings['retentionDays'] ?? 0}';
+    _mode.value = '${prefs['autoRecordMode'] ?? 'off'}';
+    _retention.value = '${prefs['retentionDays'] ?? 0}';
   }
 
   Future<void> _accept() async {
@@ -88,14 +91,6 @@ class _CallRecordingScreenState extends State<CallRecordingScreen> with WidgetsB
 
   void _push(Widget page) =>
       Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => page)).then((_) => _refresh());
-
-  String _statusText(AppLocalizations l10n, RecorderInfo r) {
-    if (!r.trusted) return l10n.recorderUntrusted;
-    if (r.method == 'shell') return l10n.recorderBothSides;
-    // Paired for both sides, but its helper has stopped (a reboot away from Wi-Fi, say).
-    if (r.helperPaired && !r.helperRunning) return l10n.recorderHelperStopped;
-    return l10n.recorderNeedsSetup;
-  }
 
   static String _size(int bytes) => bytes < 1024 * 1024
       ? '${(bytes / 1024).toStringAsFixed(0)} KB'
@@ -111,32 +106,23 @@ class _CallRecordingScreenState extends State<CallRecordingScreen> with WidgetsB
       destructive: true,
     );
     if (!ok) return;
-    await _telecom.deleteAllRecordings();
-    _refresh();
+    for (final f in _files) {
+      await RecordingsRepository.instance.delete(f);
+    }
+    if (mounted) _refresh();
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final r = _recorder;
-    final set = r != null && r.trusted && r.canRecord;
     return CosSubpage(
       title: l10n.callRecording,
       children: [
-        if (r != null) ...[
-          OneUIGroupCard(
-            items: [
-              OneUIGroupItem(
-                title: l10n.recorderApp,
-                subtitle: _statusText(l10n, r),
-                subtitleColor: set ? null : context.palette.error,
-                value: set ? null : l10n.fix,
-                onTap: () => _telecom.openRecorderSetup(),
-              ),
-            ],
-          ),
+        ...[
+          // Prism's own recorder: the state, and the command that arms it, both here.
+          const RecorderArmCard(),
           // Nothing records until the user has read this once.
-          if (!r.consented)
+          if (!_consented)
             OneUIGroupCard(
               headerTitle: l10n.recordingConsentTitle,
               items: [
@@ -185,7 +171,11 @@ class _CallRecordingScreenState extends State<CallRecordingScreen> with WidgetsB
             ),
             OneUIGroupCard(
               items: [
-                OneUIGroupItem(title: l10n.storageUsed, value: _size(r.bytes), trailing: const SizedBox.shrink()),
+                OneUIGroupItem(
+                  title: l10n.storageUsed,
+                  value: _size(_files.fold(0, (sum, f) => sum + f.bytes)),
+                  trailing: const SizedBox.shrink(),
+                ),
                 choiceRow(
                   context,
                   title: l10n.autoDelete,
@@ -195,7 +185,12 @@ class _CallRecordingScreenState extends State<CallRecordingScreen> with WidgetsB
                   labels: {'0': l10n.autoDeleteNever, '30': l10n.autoDeleteDays(30), '90': l10n.autoDeleteDays(90)},
                   onPick: (v) {
                     _retention.value = v;
-                    _telecom.setRecorderSetting('retentionDays', int.parse(v));
+                    // Our own pref, and the prune runs from it: nothing here depends on the
+                    // companion being installed.
+                    _telecom.setCallSetting('retentionDays', int.parse(v));
+                    RecordingsRepository.instance.prune(int.parse(v)).then((_) {
+                      if (mounted) _refresh();
+                    });
                   },
                 ),
                 if (_count > 0)

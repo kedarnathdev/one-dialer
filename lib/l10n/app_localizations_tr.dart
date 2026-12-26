@@ -348,7 +348,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get recentsSetDefaultMessage =>
-      'Son aramaları görmek için One Dialer\'ı varsayılan telefon uygulaması yapın';
+      'Son aramaları görmek için Prism\'ı varsayılan telefon uygulaması yapın';
 
   @override
   String get setAsDefault => 'Varsayılan yap';
@@ -959,7 +959,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get blockingNeedsScreeningRole =>
-      'Bu aramaları engellemek için One Dialer\'ı arayan kimliği ve spam uygulaması yapın';
+      'Bu aramaları engellemek için Prism\'ı arayan kimliği ve spam uygulaması yapın';
 
   @override
   String get phoneNumber => 'Telefon numarası';
@@ -972,7 +972,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get blockingPausedSubtitle =>
-      'Aramalarınızı başka bir uygulama denetliyor. One Dialer\'ın denetlemesi için dokunun.';
+      'Aramalarınızı başka bir uygulama denetliyor. Prism\'ın denetlemesi için dokunun.';
 
   @override
   String get blockUnknown => 'Bilinmeyen/gizli numaraları engelle';
@@ -1203,7 +1203,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get answerInBannerRealme =>
-      'Yalnızca telefonunuzun Live Alerts özelliği diğer uygulamalara izin veriyorsa ve One Dialer için açıksa çalışır';
+      'Yalnızca telefonunuzun Live Alerts özelliği diğer uygulamalara izin veriyorsa ve Prism için açıksa çalışır';
 
   @override
   String get fullScreen => 'Tam ekran';
@@ -1416,7 +1416,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get softwareUpdate => 'Yazılım güncellemesi';
 
   @override
-  String get supportOneDialer => 'One Dialer\'ı destekle';
+  String get supportOneDialer => 'Prism\'ı destekle';
 
   @override
   String get leaveATip => 'Bahşiş bırak';
@@ -1438,7 +1438,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Bahşişler şu anda kullanılamıyor. Bahşiş için Google Play gerekir.';
 
   @override
-  String get tipThanks => 'One Dialer\'ı desteklediğin için teşekkürler!';
+  String get tipThanks => 'Prism\'ı desteklediğin için teşekkürler!';
 
   @override
   String get tipPending =>
@@ -1449,7 +1449,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get supportIntro =>
-      'One Dialer ücretsizdir; reklam içermez ve böyle kalacak. Aramaların, kişilerin ve arama geçmişin telefonundan asla çıkmaz. İşine yarıyorsa ve gelişmesine yardım etmek istersen tek seferlik bahşiş bırakabilirsin. Bahşişler hiçbir özelliğin kilidini açmaz.';
+      'Prism ücretsizdir; reklam içermez ve böyle kalacak. Aramaların, kişilerin ve arama geçmişin telefonundan asla çıkmaz. İşine yarıyorsa ve gelişmesine yardım etmek istersen tek seferlik bahşiş bırakabilirsin. Bahşişler hiçbir özelliğin kilidini açmaz.';
 
   @override
   String get supportThanksTitle => 'Desteğin için teşekkürler';
@@ -1458,11 +1458,11 @@ class AppLocalizationsTr extends AppLocalizations {
   String get rateOnPlay => 'Google Play\'de puan ver';
 
   @override
-  String get shareApp => 'One Dialer\'ı paylaş';
+  String get shareApp => 'Prism\'ı paylaş';
 
   @override
   String shareAppText(String url) {
-    return 'One Dialer\'ı dene, ücretsiz ve reklamsız bir telefon uygulaması: $url';
+    return 'Prism\'ı dene, ücretsiz ve reklamsız bir telefon uygulaması: $url';
   }
 
   @override
@@ -1472,7 +1472,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get privacyPolicy => 'Gizlilik politikası';
 
   @override
-  String get aboutOneDialer => 'One Dialer hakkında';
+  String get aboutOneDialer => 'Prism hakkında';
 
   @override
   String get themeLight => 'Açık';
@@ -1497,7 +1497,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get lagSuggestMessage =>
-      'One Dialer bu telefonda takılıyor. Daha az efektle akıcı çalışır. Bunu Ayarlar › Ekran ve efektler bölümünden değiştirebilirsiniz.';
+      'Prism bu telefonda takılıyor. Daha az efektle akıcı çalışır. Bunu Ayarlar › Ekran ve efektler bölümünden değiştirebilirsiniz.';
 
   @override
   String get reduce => 'Azalt';
@@ -1623,7 +1623,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get notifications => 'Bildirimler';
 
   @override
-  String get setupTitle => 'One Dialer\'ı varsayılan telefon uygulamanız yapın';
+  String get setupTitle => 'Prism\'ı varsayılan telefon uygulamanız yapın';
 
   @override
   String get setupBody =>
@@ -1634,7 +1634,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get setupDisclosure =>
-      'One Dialer; SIM\'lerinizde arama yapmak ve aramaları yönetmek için Telefon\'u, Son aramalar ve cevapsız aramalar için Arama kayıtları\'nı, adlar, fotoğraflar ve arama için Kişiler\'i, gelen, devam eden ve cevapsız aramalar için Bildirimler\'i kullanır. Aramalarınız, arama geçmişiniz ve kişileriniz telefonunuzdan asla çıkmaz. Kilitlenme raporları (kişisel veri içermez) hataları düzeltmeye yardımcı olur.';
+      'Prism; SIM\'lerinizde arama yapmak ve aramaları yönetmek için Telefon\'u, Son aramalar ve cevapsız aramalar için Arama kayıtları\'nı, adlar, fotoğraflar ve arama için Kişiler\'i, gelen, devam eden ve cevapsız aramalar için Bildirimler\'i kullanır. Aramalarınız, arama geçmişiniz ve kişileriniz telefonunuzdan asla çıkmaz. Kilitlenme raporları (kişisel veri içermez) hataları düzeltmeye yardımcı olur.';
 
   @override
   String get installedDirectly => 'Doğrudan yüklendi';
@@ -1770,7 +1770,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get developer => 'Geliştirici';
 
   @override
-  String get joinDiscord => 'One Dialer Discord\'una katıl';
+  String get joinDiscord => 'Prism Discord\'una katıl';
 
   @override
   String get joinDiscordSubtitle =>
@@ -1820,19 +1820,6 @@ class AppLocalizationsTr extends AppLocalizations {
       'Güncellemeler Google Play\'den gelir. Bu kopya Play\'den yüklenmedi.';
 
   @override
-  String get notFromPlayTitle => 'Google Play\'den değil';
-
-  @override
-  String get notFromPlayWarning =>
-      'Bu kopya Google Play\'den yüklenmediği için güncelleme almaz ve değiştirilmiş olabilir. Kullanmaya devam edebilir veya resmi sürümü betadan alabilirsiniz.';
-
-  @override
-  String get keepUsing => 'Devam et';
-
-  @override
-  String get getOfficialVersion => 'Resmi sürümü al';
-
-  @override
   String get couldNotReachPlay => 'Google Play\'e ulaşılamadı';
 
   @override
@@ -1846,7 +1833,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get autoDownloadExplainer =>
-      'One Dialer\'ın açılırken Google Play\'de güncelleme araması. Güncellemeler yalnızca İndir ve yükle\'ye dokunduğunuzda yüklenir.';
+      'Prism\'ın açılırken Google Play\'de güncelleme araması. Güncellemeler yalnızca İndir ve yükle\'ye dokunduğunuzda yüklenir.';
 
   @override
   String get autoUpdateNeverSubtitle =>
@@ -1920,7 +1907,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get recorderUntrusted =>
-      'Kaydedici yalnızca Google Play\'deki One Dialer ile çalışır. Play\'den yükleyin veya iki uygulamayı da güncelleyin.';
+      'Kaydedici yalnızca Google Play\'deki Prism ile çalışır. Play\'den yükleyin veya iki uygulamayı da güncelleyin.';
 
   @override
   String get recordingConsentTitle => 'Kaydetmeden önce';
@@ -1987,8 +1974,8 @@ class AppLocalizationsTr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count kayıt Recordings/One Dialer klasörüne kaydedildi',
-      one: 'Recordings/One Dialer klasörüne kaydedildi',
+      other: '$count kayıt Recordings/Prism klasörüne kaydedildi',
+      one: 'Recordings/Prism klasörüne kaydedildi',
     );
     return '$_temp0';
   }
@@ -2175,7 +2162,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get callBackgroundPhotoBackupNote =>
-      'Fotoğraflar yalnızca bu telefona kaydedilir. One Dialer\'ı yeniden yükledikten sonra veya yeni bir telefonda saklamak için';
+      'Fotoğraflar yalnızca bu telefona kaydedilir. Prism\'ı yeniden yükledikten sonra veya yeni bir telefonda saklamak için';
 
   @override
   String get callBackgroundPhotoBackupLink => 'ayarlarınızı yedekleyin';
@@ -2259,7 +2246,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get backupFootnote =>
-      'Ayarlarınız, hızlı arama, arama notları ve fotoğraflarıyla arama arka planları, her yedeklemede değiştirilen tek bir dosyada. Otomatik yedekleme, One Dialer\'ı açtığınızda veya bir arama bittiğinde çalışır.';
+      'Ayarlarınız, hızlı arama, arama notları ve fotoğraflarıyla arama arka planları, her yedeklemede değiştirilen tek bir dosyada. Otomatik yedekleme, Prism\'ı açtığınızda veya bir arama bittiğinde çalışır.';
 
   @override
   String get backedUp => 'Yedeklendi';
@@ -2272,13 +2259,13 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get importSettingsMessage =>
-      'Ayarlarınız, hızlı arama, arama notları ve arama arka planları dosyadakilerle değiştirilir. Ardından One Dialer yeniden başlar.';
+      'Ayarlarınız, hızlı arama, arama notları ve arama arka planları dosyadakilerle değiştirilir. Ardından Prism yeniden başlar.';
 
   @override
   String get importSettingsInCall => 'Arama sırasında ayarlar içe aktarılamaz';
 
   @override
-  String get notASettingsFile => 'Bu bir One Dialer ayar dosyası değil';
+  String get notASettingsFile => 'Bu bir Prism ayar dosyası değil';
 
   @override
   String endHeldCall(String name) {
@@ -2287,7 +2274,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get fullScreenAsk =>
-      'Gelen aramalar yalnızca bildirim panelinde görünüyor. Sonraki sayfada One Dialer için tam ekran bildirimleri açın. Zaten açık görünüyorsa kapatıp yeniden açın.';
+      'Gelen aramalar yalnızca bildirim panelinde görünüyor. Sonraki sayfada Prism için tam ekran bildirimleri açın. Zaten açık görünüyorsa kapatıp yeniden açın.';
 
   @override
   String get xiaomiPopupsAsk =>
@@ -2631,15 +2618,30 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get unofficialBuildTitle => 'Resmi olmayan sürüm';
+  String get recordingStandby => 'Recording Standby';
 
   @override
-  String get unofficialBuildCredit =>
-      'Syed Arham Raza\'nın One Dialer uygulamasına dayanır, github.com/syedarhamraza/one-dialer';
+  String get savingRecording => 'Saving';
 
   @override
-  String get unofficialBuildNotice =>
-      'Resmi olmayan sürüm. Syed Arham Raza\'nın One Dialer uygulamasına dayanır, github.com/syedarhamraza/one-dialer';
+  String get recorderNotArmedHint =>
+      'Recording needs the recorder armed from a computer first. Open Settings › Call recording for the command.';
+
+  @override
+  String get recorderHelperStoppedHint =>
+      'The recorder stopped (a reboot, or it was closed). Arm it again from a computer to record.';
+
+  @override
+  String get recorderWriteFailed =>
+      'The recorder could not be asked to start. Re-arm it from a computer.';
+
+  @override
+  String get recorderConsentHint =>
+      'Accept the recording notice in Settings › Call recording first.';
+
+  @override
+  String get modifiedBuildNotice =>
+      'Prism is a modified version of One Dialer, not an official build. It is not affiliated with or endorsed by the original author.';
 
   @override
   String mergeAll(String count) {
@@ -2666,7 +2668,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get appLockSubtitle =>
-      'One Dialer\'ı açmak için parmak izi, yüz veya ekran kilidi iste';
+      'Prism\'ı açmak için parmak izi, yüz veya ekran kilidi iste';
 
   @override
   String get appLockNeedsScreenLock =>
@@ -2689,20 +2691,20 @@ class AppLocalizationsTr extends AppLocalizations {
   String get lockAfterFiveMinutes => '5 dakika sonra';
 
   @override
-  String get appLocked => 'One Dialer kilitli';
+  String get appLocked => 'Prism kilitli';
 
   @override
   String get unlock => 'Kilidi aç';
 
   @override
-  String get unlockOneDialer => 'One Dialer\'ın kilidini aç';
+  String get unlockOneDialer => 'Prism\'ın kilidini aç';
 
   @override
   String get privateVault => 'Özel kasa';
 
   @override
   String get privateVaultSubtitle =>
-      'Yalnızca One Dialer\'ın görebildiği kişiler ve aramalar';
+      'Yalnızca Prism\'ın görebildiği kişiler ve aramalar';
 
   @override
   String get unlockPrivateVault => 'Özel kasanın kilidini aç';
@@ -2754,9 +2756,79 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get vaultUninstallNote =>
-      'Kasa yalnızca bu telefonda şifreli olarak tutulur ve asla yedeklenmez. One Dialer\'ı kaldırmak veya verilerini silmek kasayı siler; önce dışa aktarın.';
+      'Kasa yalnızca bu telefonda şifreli olarak tutulur ve asla yedeklenmez. Prism\'ı kaldırmak veya verilerini silmek kasayı siler; önce dışa aktarın.';
 
   @override
   String get appLockedHint =>
       'Açmak için parmak izi, yüz veya ekran kilidini kullanın';
+
+  @override
+  String get recorderArmTitle => 'Prism Recorder';
+
+  @override
+  String get recorderArmedStatus => 'Ready. Records both sides of your calls.';
+
+  @override
+  String get recorderArmedTag => 'Armed';
+
+  @override
+  String get recorderNotArmedStatus =>
+      'Not armed. The recorder needs one command from a computer before it can record.';
+
+  @override
+  String get recorderArmHowto =>
+      'Connect the phone by USB, then paste this into a terminal on the computer. Nothing else is needed, and the phone never asks for wireless debugging.';
+
+  @override
+  String get recorderArmComputerLabel => 'From a computer, over USB';
+
+  @override
+  String get recorderArmPhoneLabel =>
+      'From a terminal app on the phone (Termux)';
+
+  @override
+  String get recorderArmEphemeral =>
+      'The recorder stops when the phone restarts, and on this phone it also stops when developer options are turned off. Arm it last, after you have finished changing settings, and leave developer options on while you record.';
+
+  @override
+  String get recorderArmRecheck => 'Check again';
+
+  @override
+  String get copied => 'Copied';
+
+  @override
+  String get recordingMissing =>
+      'That recording\'s file is gone from the phone.';
+
+  @override
+  String recordingPlayFailed(Object reason) {
+    return 'That recording could not be played ($reason). It may still be being written, or the call ended before the file was closed.';
+  }
+
+  @override
+  String recordingsUnreadable(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count recording files could not be read',
+      one: '1 recording file could not be read',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recordingNoAudioTitle => 'Recording attempts with no audio';
+
+  @override
+  String recordingNoAudioBody(Object tried) {
+    return 'The recorder tried $tried and got nothing back, so nothing was saved. The phone is withholding call audio from it.';
+  }
+
+  @override
+  String recordingProblem(Object why) {
+    return 'Not playable: $why';
+  }
+
+  @override
+  String get recorderHelperSaid => 'What the helper said when it stopped';
 }

@@ -18,9 +18,7 @@ import '../widgets/press_glow.dart';
 import 'full_screen_prompt.dart';
 import 'layout.dart';
 import 'return_to_call_banner.dart';
-import 'official_build.dart';
 import 'reduce_effects_prompt.dart';
-import 'sideload_warning.dart';
 import '../l10n/l10n.dart';
 
 /// A tab's selection actions (a docked `OneUIFloatingActionBar`). While set, the nav
@@ -87,9 +85,7 @@ class _MainShellState extends State<MainShell> with WidgetsBindingObserver {
     });
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
-      warnIfSideloaded(context)
-          .then((_) => mounted ? noteIfUnofficial(context) : null)
-          .then((_) => mounted ? askForFullScreen(context) : null);
+      askForFullScreen(context);
     });
     OneUIEffectsController.instance.suggestReduce.addListener(_suggestReduce);
   }

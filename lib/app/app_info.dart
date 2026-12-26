@@ -1,6 +1,6 @@
 /// Store-facing app details.
 abstract final class AppInfo {
-  static const name = 'One Dialer';
+  static const name = 'Prism';
 
   /// Required by Google Play for apps using call-log and phone permissions. Must be live before release
   /// (source: `docs/privacy-policy.md`).
@@ -10,8 +10,8 @@ abstract final class AppInfo {
   /// nothing to non-testers).
   static const officialUrl = 'https://syedarhamraza.github.io/one-dialer/';
 
-  static const developerName = 'Syed Arham Raza';
-  static const developerGithub = 'syedarhamraza';
+  static const developerName = 'Kedarnath Peraka';
+  static const developerGithub = 'kedarnathdev';
 
   /// Where Settings › Help & feedback › Send feedback mails to (not shown in the app).
   static const feedbackEmail = 'onedialer.support@gmail.com';

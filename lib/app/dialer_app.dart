@@ -47,7 +47,7 @@ class DialerApp extends StatelessWidget {
       builder: (context, _) {
         final transitions = prefs.pageSlide.value ? _slide : _predictiveBack;
         return MaterialApp(
-          title: 'One Dialer',
+          title: 'Prism',
           locale: appLocale(prefs.language.value),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,

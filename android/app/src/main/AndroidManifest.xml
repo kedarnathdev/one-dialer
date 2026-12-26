@@ -34,7 +34,7 @@
     <uses-feature android:name="android.hardware.telephony" android:required="true" />
 
     <application
-        android:label="One Dialer"
+        android:label="Prism"
         android:name=".DialerApplication"
         android:icon="@mipmap/ic_launcher"
         android:localeConfig="@xml/locales_config"
@@ -97,7 +97,7 @@
         <!-- The launcher icon, an alias so home-screen shortcuts to it survive. FlutterActivity reads
              meta-data from the launched component, so the alias needs it too. -->
         <activity-alias android:name=".PhoneIcon" android:targetActivity=".MainActivity"
-            android:exported="true" android:label="One Dialer" android:icon="@mipmap/ic_launcher">
+            android:exported="true" android:label="Prism" android:icon="@mipmap/ic_launcher">
             <meta-data android:name="flutter_deeplinking_enabled" android:value="false" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -162,17 +162,6 @@
                 <action android:name="android.telecom.action.SHOW_MISSED_CALLS_NOTIFICATION" />
             </intent-filter>
         </receiver>
-
-        <!-- Firebase starts in DialerApplication, off the main thread: its provider held up the
-             banner of a call that started the app's process. -->
-        <provider
-            android:name="com.google.firebase.provider.FirebaseInitProvider"
-            android:authorities="${applicationId}.firebaseinitprovider"
-            tools:node="remove" />
-
-        <!-- Firebase Analytics without the advertising ID or ad signals (the AD_ID permissions are removed above). -->
-        <meta-data android:name="google_analytics_adid_collection_enabled" android:value="false" />
-        <meta-data android:name="google_analytics_default_allow_ad_personalization_signals" android:value="false" />
 
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->

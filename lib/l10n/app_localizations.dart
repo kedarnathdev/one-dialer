@@ -677,7 +677,7 @@ abstract class AppLocalizations {
   /// No description provided for @recentsSetDefaultMessage.
   ///
   /// In en, this message translates to:
-  /// **'Set One Dialer as your default phone app to see recent calls'**
+  /// **'Set Prism as your default phone app to see recent calls'**
   String get recentsSetDefaultMessage;
 
   /// No description provided for @setAsDefault.
@@ -1661,7 +1661,7 @@ abstract class AppLocalizations {
   /// No description provided for @blockingNeedsScreeningRole.
   ///
   /// In en, this message translates to:
-  /// **'Set One Dialer as your caller ID & spam app to block these calls'**
+  /// **'Set Prism as your caller ID & spam app to block these calls'**
   String get blockingNeedsScreeningRole;
 
   /// No description provided for @phoneNumber.
@@ -1685,7 +1685,7 @@ abstract class AppLocalizations {
   /// No description provided for @blockingPausedSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Another app screens your calls. Tap to let One Dialer screen them.'**
+  /// **'Another app screens your calls. Tap to let Prism screen them.'**
   String get blockingPausedSubtitle;
 
   /// No description provided for @blockUnknown.
@@ -2129,7 +2129,7 @@ abstract class AppLocalizations {
   /// No description provided for @answerInBannerRealme.
   ///
   /// In en, this message translates to:
-  /// **'Works only if your phone\'s Live Alerts allow other apps and are on for One Dialer'**
+  /// **'Works only if your phone\'s Live Alerts allow other apps and are on for Prism'**
   String get answerInBannerRealme;
 
   /// No description provided for @fullScreen.
@@ -2513,7 +2513,7 @@ abstract class AppLocalizations {
   /// No description provided for @supportOneDialer.
   ///
   /// In en, this message translates to:
-  /// **'Support One Dialer'**
+  /// **'Support Prism'**
   String get supportOneDialer;
 
   /// No description provided for @leaveATip.
@@ -2555,7 +2555,7 @@ abstract class AppLocalizations {
   /// No description provided for @tipThanks.
   ///
   /// In en, this message translates to:
-  /// **'Thank you for supporting One Dialer!'**
+  /// **'Thank you for supporting Prism!'**
   String get tipThanks;
 
   /// No description provided for @tipPending.
@@ -2573,7 +2573,7 @@ abstract class AppLocalizations {
   /// No description provided for @supportIntro.
   ///
   /// In en, this message translates to:
-  /// **'One Dialer is free, with no ads, and it stays that way. Your calls, contacts and call history never leave your phone. If it\'s useful to you and you\'d like to help keep it going, you can leave a one-time tip. Tips don\'t unlock anything.'**
+  /// **'Prism is free, with no ads, and it stays that way. Your calls, contacts and call history never leave your phone. If it\'s useful to you and you\'d like to help keep it going, you can leave a one-time tip. Tips don\'t unlock anything.'**
   String get supportIntro;
 
   /// No description provided for @supportThanksTitle.
@@ -2591,13 +2591,13 @@ abstract class AppLocalizations {
   /// No description provided for @shareApp.
   ///
   /// In en, this message translates to:
-  /// **'Share One Dialer'**
+  /// **'Share Prism'**
   String get shareApp;
 
   /// No description provided for @shareAppText.
   ///
   /// In en, this message translates to:
-  /// **'Try One Dialer, a free phone app with no ads: {url}'**
+  /// **'Try Prism, a free phone app with no ads: {url}'**
   String shareAppText(String url);
 
   /// No description provided for @helpFeedback.
@@ -2615,7 +2615,7 @@ abstract class AppLocalizations {
   /// No description provided for @aboutOneDialer.
   ///
   /// In en, this message translates to:
-  /// **'About One Dialer'**
+  /// **'About Prism'**
   String get aboutOneDialer;
 
   /// No description provided for @themeLight.
@@ -2663,7 +2663,7 @@ abstract class AppLocalizations {
   /// No description provided for @lagSuggestMessage.
   ///
   /// In en, this message translates to:
-  /// **'One Dialer is lagging on this phone. Fewer effects keep it smooth. You can change this in Settings › Display & effects.'**
+  /// **'Prism is lagging on this phone. Fewer effects keep it smooth. You can change this in Settings › Display & effects.'**
   String get lagSuggestMessage;
 
   /// No description provided for @reduce.
@@ -2903,7 +2903,7 @@ abstract class AppLocalizations {
   /// No description provided for @setupTitle.
   ///
   /// In en, this message translates to:
-  /// **'Set One Dialer as your default phone app'**
+  /// **'Set Prism as your default phone app'**
   String get setupTitle;
 
   /// No description provided for @setupBody.
@@ -2921,7 +2921,7 @@ abstract class AppLocalizations {
   /// REVIEW: Google Play prominent disclosure: must match the privacy policy and Android's Italian permission names
   ///
   /// In en, this message translates to:
-  /// **'One Dialer uses Phone to make and manage calls on your SIMs, Call history for Recents and missed calls, Contacts for names, photos and search, and Notifications for incoming, ongoing and missed calls. Your calls, call history and contacts never leave your phone. Crash reports (no personal data) help fix bugs.'**
+  /// **'Prism uses Phone to make and manage calls on your SIMs, Call history for Recents and missed calls, Contacts for names, photos and search, and Notifications for incoming, ongoing and missed calls. Your calls, call history and contacts never leave your phone. Crash reports (no personal data) help fix bugs.'**
   String get setupDisclosure;
 
   /// No description provided for @installedDirectly.
@@ -3173,7 +3173,7 @@ abstract class AppLocalizations {
   /// No description provided for @joinDiscord.
   ///
   /// In en, this message translates to:
-  /// **'Join the One Dialer Discord'**
+  /// **'Join the Prism Discord'**
   String get joinDiscord;
 
   /// No description provided for @joinDiscordSubtitle.
@@ -3260,30 +3260,6 @@ abstract class AppLocalizations {
   /// **'Updates come from Google Play. This copy wasn\'t installed from Play.'**
   String get notFromPlay;
 
-  /// No description provided for @notFromPlayTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Not from Google Play'**
-  String get notFromPlayTitle;
-
-  /// No description provided for @notFromPlayWarning.
-  ///
-  /// In en, this message translates to:
-  /// **'This copy wasn\'t installed from Google Play, so it won\'t get updates and may have been changed. You can keep using it, or get the official version from the beta.'**
-  String get notFromPlayWarning;
-
-  /// No description provided for @keepUsing.
-  ///
-  /// In en, this message translates to:
-  /// **'Keep using'**
-  String get keepUsing;
-
-  /// No description provided for @getOfficialVersion.
-  ///
-  /// In en, this message translates to:
-  /// **'Get the official version'**
-  String get getOfficialVersion;
-
   /// No description provided for @couldNotReachPlay.
   ///
   /// In en, this message translates to:
@@ -3311,7 +3287,7 @@ abstract class AppLocalizations {
   /// No description provided for @autoDownloadExplainer.
   ///
   /// In en, this message translates to:
-  /// **'When One Dialer checks Google Play for updates as you open it. Updates only install when you tap Download and install.'**
+  /// **'When Prism checks Google Play for updates as you open it. Updates only install when you tap Download and install.'**
   String get autoDownloadExplainer;
 
   /// No description provided for @autoUpdateNeverSubtitle.
@@ -3449,7 +3425,7 @@ abstract class AppLocalizations {
   /// No description provided for @recorderUntrusted.
   ///
   /// In en, this message translates to:
-  /// **'The recorder works only with One Dialer from Google Play. Install it from Play, or update both apps.'**
+  /// **'The recorder works only with Prism from Google Play. Install it from Play, or update both apps.'**
   String get recorderUntrusted;
 
   /// No description provided for @recordingConsentTitle.
@@ -3485,7 +3461,7 @@ abstract class AppLocalizations {
   /// No description provided for @noRecordingsSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Tap ⋮ › Record on the call screen during a call'**
+  /// **'Make a call and tap Record on the call screen. If the recorder is not armed, Settings › Call recording has the command.'**
   String get noRecordingsSubtitle;
 
   /// No description provided for @deleteAllRecordings.
@@ -3569,7 +3545,7 @@ abstract class AppLocalizations {
   /// No description provided for @recordingsSaved.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{Saved to Recordings/One Dialer} other{{count} recordings saved to Recordings/One Dialer}}'**
+  /// **'{count, plural, =1{Saved to Recordings/Prism} other{{count} recordings saved to Recordings/Prism}}'**
   String recordingsSaved(int count);
 
   /// No description provided for @recordingSaveFailed.
@@ -3881,7 +3857,7 @@ abstract class AppLocalizations {
   /// No description provided for @callBackgroundPhotoBackupNote.
   ///
   /// In en, this message translates to:
-  /// **'Photos are saved only on this phone. To keep them after reinstalling One Dialer or on a new phone,'**
+  /// **'Photos are saved only on this phone. To keep them after reinstalling Prism or on a new phone,'**
   String get callBackgroundPhotoBackupNote;
 
   /// No description provided for @callBackgroundPhotoBackupLink.
@@ -4031,7 +4007,7 @@ abstract class AppLocalizations {
   /// No description provided for @backupFootnote.
   ///
   /// In en, this message translates to:
-  /// **'Your settings, speed dial, call notes and call backgrounds with their photos, in one file that each backup replaces. Auto backup runs when you open One Dialer or a call ends.'**
+  /// **'Your settings, speed dial, call notes and call backgrounds with their photos, in one file that each backup replaces. Auto backup runs when you open Prism or a call ends.'**
   String get backupFootnote;
 
   /// No description provided for @backedUp.
@@ -4055,7 +4031,7 @@ abstract class AppLocalizations {
   /// No description provided for @importSettingsMessage.
   ///
   /// In en, this message translates to:
-  /// **'Your settings, speed dial, call notes and call backgrounds are replaced by the ones in the file. One Dialer then restarts.'**
+  /// **'Your settings, speed dial, call notes and call backgrounds are replaced by the ones in the file. Prism then restarts.'**
   String get importSettingsMessage;
 
   /// No description provided for @importSettingsInCall.
@@ -4067,7 +4043,7 @@ abstract class AppLocalizations {
   /// No description provided for @notASettingsFile.
   ///
   /// In en, this message translates to:
-  /// **'This isn\'t a One Dialer settings file'**
+  /// **'This isn\'t a Prism settings file'**
   String get notASettingsFile;
 
   /// No description provided for @endHeldCall.
@@ -4079,7 +4055,7 @@ abstract class AppLocalizations {
   /// No description provided for @fullScreenAsk.
   ///
   /// In en, this message translates to:
-  /// **'Incoming calls only show in the notification shade. On the next page, turn on full-screen notifications for One Dialer. If it already looks on, turn it off and on again.'**
+  /// **'Incoming calls only show in the notification shade. On the next page, turn on full-screen notifications for Prism. If it already looks on, turn it off and on again.'**
   String get fullScreenAsk;
 
   /// No description provided for @xiaomiPopupsAsk.
@@ -4640,23 +4616,47 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{Search within 1 contact number} other{Search within {count} contact numbers}}'**
   String searchContactNumbers(int count);
 
-  /// No description provided for @unofficialBuildTitle.
+  /// No description provided for @recordingStandby.
   ///
   /// In en, this message translates to:
-  /// **'Unofficial build'**
-  String get unofficialBuildTitle;
+  /// **'Recording Standby'**
+  String get recordingStandby;
 
-  /// No description provided for @unofficialBuildCredit.
+  /// No description provided for @savingRecording.
   ///
   /// In en, this message translates to:
-  /// **'Based on One Dialer by Syed Arham Raza, github.com/syedarhamraza/one-dialer'**
-  String get unofficialBuildCredit;
+  /// **'Saving'**
+  String get savingRecording;
 
-  /// No description provided for @unofficialBuildNotice.
+  /// No description provided for @recorderNotArmedHint.
   ///
   /// In en, this message translates to:
-  /// **'Unofficial build. Based on One Dialer by Syed Arham Raza, github.com/syedarhamraza/one-dialer'**
-  String get unofficialBuildNotice;
+  /// **'Recording needs the recorder armed from a computer first. Open Settings › Call recording for the command.'**
+  String get recorderNotArmedHint;
+
+  /// No description provided for @recorderHelperStoppedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The recorder stopped (a reboot, or it was closed). Arm it again from a computer to record.'**
+  String get recorderHelperStoppedHint;
+
+  /// No description provided for @recorderWriteFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The recorder could not be asked to start. Re-arm it from a computer.'**
+  String get recorderWriteFailed;
+
+  /// No description provided for @recorderConsentHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept the recording notice in Settings › Call recording first.'**
+  String get recorderConsentHint;
+
+  /// No description provided for @modifiedBuildNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Prism is a modified version of One Dialer, not an official build. It is not affiliated with or endorsed by the original author.'**
+  String get modifiedBuildNotice;
 
   /// No description provided for @mergeAll.
   ///
@@ -4697,7 +4697,7 @@ abstract class AppLocalizations {
   /// No description provided for @appLockSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Ask for your fingerprint, face or screen lock to open One Dialer'**
+  /// **'Ask for your fingerprint, face or screen lock to open Prism'**
   String get appLockSubtitle;
 
   /// No description provided for @appLockNeedsScreenLock.
@@ -4739,7 +4739,7 @@ abstract class AppLocalizations {
   /// No description provided for @appLocked.
   ///
   /// In en, this message translates to:
-  /// **'One Dialer is locked'**
+  /// **'Prism is locked'**
   String get appLocked;
 
   /// No description provided for @unlock.
@@ -4751,7 +4751,7 @@ abstract class AppLocalizations {
   /// No description provided for @unlockOneDialer.
   ///
   /// In en, this message translates to:
-  /// **'Unlock One Dialer'**
+  /// **'Unlock Prism'**
   String get unlockOneDialer;
 
   /// No description provided for @privateVault.
@@ -4763,7 +4763,7 @@ abstract class AppLocalizations {
   /// No description provided for @privateVaultSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Contacts and calls that only One Dialer can see'**
+  /// **'Contacts and calls that only Prism can see'**
   String get privateVaultSubtitle;
 
   /// No description provided for @unlockPrivateVault.
@@ -4853,7 +4853,7 @@ abstract class AppLocalizations {
   /// No description provided for @vaultUninstallNote.
   ///
   /// In en, this message translates to:
-  /// **'The vault is kept only on this phone, encrypted, and is never backed up. Uninstalling One Dialer or clearing its data deletes it, so export it first.'**
+  /// **'The vault is kept only on this phone, encrypted, and is never backed up. Uninstalling Prism or clearing its data deletes it, so export it first.'**
   String get vaultUninstallNote;
 
   /// No description provided for @appLockedHint.
@@ -4861,6 +4861,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Use your fingerprint, face or screen lock to open it'**
   String get appLockedHint;
+
+  /// No description provided for @recorderArmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Prism Recorder'**
+  String get recorderArmTitle;
+
+  /// No description provided for @recorderArmedStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready. Records both sides of your calls.'**
+  String get recorderArmedStatus;
+
+  /// No description provided for @recorderArmedTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Armed'**
+  String get recorderArmedTag;
+
+  /// No description provided for @recorderNotArmedStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Not armed. The recorder needs one command from a computer before it can record.'**
+  String get recorderNotArmedStatus;
+
+  /// No description provided for @recorderArmHowto.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect the phone by USB, then paste this into a terminal on the computer. Nothing else is needed, and the phone never asks for wireless debugging.'**
+  String get recorderArmHowto;
+
+  /// No description provided for @recorderArmComputerLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'From a computer, over USB'**
+  String get recorderArmComputerLabel;
+
+  /// No description provided for @recorderArmPhoneLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'From a terminal app on the phone (Termux)'**
+  String get recorderArmPhoneLabel;
+
+  /// No description provided for @recorderArmEphemeral.
+  ///
+  /// In en, this message translates to:
+  /// **'The recorder stops when the phone restarts, and on this phone it also stops when developer options are turned off. Arm it last, after you have finished changing settings, and leave developer options on while you record.'**
+  String get recorderArmEphemeral;
+
+  /// No description provided for @recorderArmRecheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check again'**
+  String get recorderArmRecheck;
+
+  /// No description provided for @copied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get copied;
+
+  /// No description provided for @recordingMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'That recording\'s file is gone from the phone.'**
+  String get recordingMissing;
+
+  /// No description provided for @recordingPlayFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'That recording could not be played ({reason}). It may still be being written, or the call ended before the file was closed.'**
+  String recordingPlayFailed(Object reason);
+
+  /// No description provided for @recordingsUnreadable.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 recording file could not be read} other{{count} recording files could not be read}}'**
+  String recordingsUnreadable(num count);
+
+  /// No description provided for @recordingNoAudioTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording attempts with no audio'**
+  String get recordingNoAudioTitle;
+
+  /// No description provided for @recordingNoAudioBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The recorder tried {tried} and got nothing back, so nothing was saved. The phone is withholding call audio from it.'**
+  String recordingNoAudioBody(Object tried);
+
+  /// No description provided for @recordingProblem.
+  ///
+  /// In en, this message translates to:
+  /// **'Not playable: {why}'**
+  String recordingProblem(Object why);
+
+  /// No description provided for @recorderHelperSaid.
+  ///
+  /// In en, this message translates to:
+  /// **'What the helper said when it stopped'**
+  String get recorderHelperSaid;
 }
 
 class _AppLocalizationsDelegate

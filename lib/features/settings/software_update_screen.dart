@@ -16,7 +16,6 @@ import '../../widgets/one_ui_floating_menu.dart';
 import '../../widgets/one_ui_group_card.dart';
 import '../../widgets/one_ui_subpage.dart';
 import '../../widgets/one_ui_toast.dart';
-import '../../app/sideload_warning.dart';
 import 'about_screen.dart';
 import 'changelog_screen.dart';
 import '../../core/haptics/haptics.dart';
@@ -78,7 +77,8 @@ class _SoftwareUpdateScreenState extends State<SoftwareUpdateScreen> {
       case UpdateStatus.available:
         await _download();
       case UpdateStatus.notFromPlay:
-        openOfficialVersion();
+        // This fork has no update server and no Play listing: the status line says so.
+        break;
       case UpdateStatus.readyToInstall:
         if (!await _updates.installAndRestart() && mounted) {
           OneUIToast.show(context, context.l10n.couldNotInstallUpdate);
@@ -147,7 +147,8 @@ class _SoftwareUpdateScreenState extends State<SoftwareUpdateScreen> {
             UpdateStatus.available || UpdateStatus.downloading => context.l10n.downloadAndInstall,
             UpdateStatus.readyToInstall => context.l10n.installAndRestart,
             UpdateStatus.failed || UpdateStatus.offline => context.l10n.tryAgain,
-            UpdateStatus.notFromPlay => context.l10n.getOfficialVersion,
+            // No Play listing and no update server in this fork: nothing to offer.
+            UpdateStatus.notFromPlay => null,
             UpdateStatus.upToDate => null,
           };
           // ColorOS shows the version card and notes only while there's an update to get.

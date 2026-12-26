@@ -7,9 +7,12 @@ import 'package:flutter/services.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 
 import '../../core/prefs/dialer_prefs.dart';
+import '../../core/recorder/recorder_bridge.dart';
+import '../../core/recorder/recorder_state.dart';
 import '../../core/telecom/call_info.dart';
 import '../../core/telecom/telecom_bridge.dart';
 import '../../widgets/one_ui_floating_menu.dart';
+import '../../widgets/one_ui_toast.dart';
 import '../../widgets/place_video_call.dart';
 import 'call_controls.dart';
 import '../../l10n/l10n.dart';
@@ -35,6 +38,7 @@ class CallControlPanel extends StatefulWidget {
     required this.onDigit,
     required this.onToggle,
     this.entrance = kAlwaysCompleteAnimation,
+    this.recorderOverride,
     this.endKey,
     this.hideEnd = false,
   });
@@ -61,6 +65,10 @@ class CallControlPanel extends StatefulWidget {
 
   /// Hides the End pill while the Answer ball is still flying into its place.
   final bool hideEnd;
+
+  /// For the golden harness: the recorder state to draw instead of asking the phone. Null in the
+  /// app, where the real state comes from [RecorderBridge] once a second.
+  final RecorderStatus? recorderOverride;
 
   @override
   State<CallControlPanel> createState() => _CallControlPanelState();
@@ -95,12 +103,44 @@ class _CallControlPanelState extends State<CallControlPanel> with TickerProvider
         if (mounted) setState(() => _video = o);
       }, onError: (Object _) {});
     }
+    _refreshRecorder();
+    // Once a second while the call screen is up: two file reads, and it is what makes a dead
+    // helper show up as "not armed" instead of as a recorder that is merely idle.
+    _recorderPoll = Timer.periodic(const Duration(seconds: 1), (_) => _refreshRecorder());
   }
 
   /// The ways to take this call to video (the caller's WhatsApp, Telegram, Meet...); the phone call keeps going.
   List<VideoOption> _video = const [];
   final _moreKey = GlobalKey();
   final _routeKey = GlobalKey();
+
+  /// The recorder, as this screen last saw it.
+  RecorderStatus _recorder = const RecorderStatus(state: RecorderState.notArmed);
+  Timer? _recorderPoll;
+
+  Future<void> _refreshRecorder() async {
+    final status = await RecorderBridge.instance.status();
+    if (mounted) setState(() => _recorder = status);
+  }
+
+  Future<void> _startRecording() async {
+    final name = '${DateTime.now().millisecondsSinceEpoch}_${(widget.call.number ?? '').replaceAll(RegExp(r'[^0-9+]'), '')}';
+    final ok = await RecorderBridge.instance.start(name);
+    if (!ok && mounted) OneUIToast.show(context, context.l10n.recorderWriteFailed);
+    await _refreshRecorder();
+  }
+
+  Future<void> _stopRecording() async {
+    await RecorderBridge.instance.stop();
+    await _refreshRecorder();
+  }
+
+  /// Our own recorder's reason, which already names the cause and the fix. When it has none, the
+  /// generic line still points at the screen that has the command.
+  void _explainRecorder() {
+    final status = widget.recorderOverride ?? _recorder;
+    OneUIToast.show(context, status.reason ?? context.l10n.recorderNotArmedHint);
+  }
 
   void _openMore(bool merging) {
     final call = widget.call;
@@ -115,9 +155,8 @@ class _CallControlPanelState extends State<CallControlPanel> with TickerProvider
       scale: 1.15,
       width: 290,
       items: [
-        // Without the recorder, Hold sits in the row where Record would be.
-        if (widget.recorder != null)
-          OneUIFloatingMenuItem(
+        // The row carries Record now, so Hold lives here for every call.
+        OneUIFloatingMenuItem(
             label: holding ? context.l10n.resume : context.l10n.hold,
             glyph: CallIconShape.hold,
             enabled: call.canHold || holding,
@@ -262,6 +301,7 @@ class _CallControlPanelState extends State<CallControlPanel> with TickerProvider
 
   @override
   void dispose() {
+    _recorderPoll?.cancel();
     _keysIn.dispose();
     _stopTone();
     _endingTimeout?.cancel();
@@ -312,9 +352,8 @@ class _CallControlPanelState extends State<CallControlPanel> with TickerProvider
       _keypadTop + stride * 4 - (widget.landscape ? 4 : 0),
       layoutProgress,
     )!;
-    final holding = widget.call.state == CallState.holding;
     final canMerge = widget.callCount > 1 && widget.call.canMerge;
-    final recorder = widget.recorder;
+    final recState = (widget.recorderOverride ?? _recorder).state;
     // ColorOS 17's glyphs fill about half the circle (measured off screenshots), more than IconButton's default.
     const glyphShare = .65;
     final actions = <({CallIconShape glyph, String label, bool active, VoidCallback? tap, Key? key})>[
@@ -326,26 +365,28 @@ class _CallControlPanelState extends State<CallControlPanel> with TickerProvider
         tap: () => telecom.setMuted(!widget.audio.muted),
         key: null,
       ),
-      if (recorder != null)
-        (
-          glyph: CallIconShape.record,
-          label: recorder.recording ? context.l10n.stopRecording : context.l10n.record,
-          active: recorder.recording,
-          tap: recorder.recording || (recorder.ready && widget.call.state == CallState.active)
-              ? telecom.toggleRecording
-              : null,
-          key: null,
-        )
-      else
-        (
-          glyph: CallIconShape.hold,
-          label: holding ? context.l10n.resume : context.l10n.hold,
-          active: holding,
-          tap: widget.call.canHold || holding
-              ? () => holding ? telecom.unhold(widget.call.id) : telecom.hold(widget.call.id)
-              : null,
-          key: null,
-        ),
+      // The recording button is always in the row, never absent: an absent button teaches the user
+      // nothing, and a missing recorder has to look like a missing recorder, not like an app
+      // without the feature. Standby (armed, call not yet answered) is the lit ball; Record is the
+      // frosted one; recording is lit again with Stop.
+      (
+        glyph: CallIconShape.record,
+        label: switch (recState) {
+          // His reference dialer: the lit ball means it is recording, not that it is ready.
+          RecorderState.recording => context.l10n.recordingStandby,
+          RecorderState.saving => context.l10n.savingRecording,
+          RecorderState.armed || RecorderState.notArmed || RecorderState.unavailable => context.l10n.record,
+        },
+        active: recState == RecorderState.recording,
+        tap: switch (recState) {
+          RecorderState.recording => _stopRecording,
+          RecorderState.armed when widget.call.state == CallState.active => _startRecording,
+          RecorderState.saving => null,
+          // Not armed is not "disabled": a dead button explains nothing. Tapping says what to do.
+          RecorderState.notArmed || RecorderState.unavailable || RecorderState.armed => _explainRecorder,
+        },
+        key: null,
+      ),
       (glyph: CallIconShape.notes, label: context.l10n.notes, active: _hasNote, tap: _editNote, key: null),
       (
         glyph: CallIconShape.more,

@@ -352,7 +352,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get recentsSetDefaultMessage =>
-      'Imposta One Dialer come app Telefono predefinita per vedere le chiamate recenti';
+      'Imposta Prism come app Telefono predefinita per vedere le chiamate recenti';
 
   @override
   String get setAsDefault => 'Imposta come predefinita';
@@ -966,7 +966,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get blockingNeedsScreeningRole =>
-      'Imposta One Dialer come app per ID chiamante e spam per bloccare queste chiamate';
+      'Imposta Prism come app per ID chiamante e spam per bloccare queste chiamate';
 
   @override
   String get phoneNumber => 'Numero di telefono';
@@ -979,7 +979,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get blockingPausedSubtitle =>
-      'Un\'altra app filtra le tue chiamate. Tocca per farle filtrare a One Dialer.';
+      'Un\'altra app filtra le tue chiamate. Tocca per farle filtrare a Prism.';
 
   @override
   String get blockUnknown => 'Blocca numeri sconosciuti/privati';
@@ -1212,7 +1212,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get answerInBannerRealme =>
-      'Funziona solo se le Live Alerts del telefono accettano altre app e sono attive per One Dialer';
+      'Funziona solo se le Live Alerts del telefono accettano altre app e sono attive per Prism';
 
   @override
   String get fullScreen => 'Schermo intero';
@@ -1430,7 +1430,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get softwareUpdate => 'Aggiornamento software';
 
   @override
-  String get supportOneDialer => 'Sostieni One Dialer';
+  String get supportOneDialer => 'Sostieni Prism';
 
   @override
   String get leaveATip => 'Lascia una mancia';
@@ -1452,7 +1452,7 @@ class AppLocalizationsIt extends AppLocalizations {
       'Le mance non sono disponibili ora. Serve Google Play per lasciarne una.';
 
   @override
-  String get tipThanks => 'Grazie per sostenere One Dialer!';
+  String get tipThanks => 'Grazie per sostenere Prism!';
 
   @override
   String get tipPending =>
@@ -1464,7 +1464,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get supportIntro =>
-      'One Dialer è gratuito, senza pubblicità, e resterà così. Le tue chiamate, i contatti e la cronologia chiamate non lasciano mai il telefono. Se ti è utile e vuoi aiutarlo ad andare avanti, puoi lasciare una mancia una tantum. Le mance non sbloccano nulla.';
+      'Prism è gratuito, senza pubblicità, e resterà così. Le tue chiamate, i contatti e la cronologia chiamate non lasciano mai il telefono. Se ti è utile e vuoi aiutarlo ad andare avanti, puoi lasciare una mancia una tantum. Le mance non sbloccano nulla.';
 
   @override
   String get supportThanksTitle => 'Grazie per il tuo sostegno';
@@ -1473,11 +1473,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get rateOnPlay => 'Valuta su Google Play';
 
   @override
-  String get shareApp => 'Condividi One Dialer';
+  String get shareApp => 'Condividi Prism';
 
   @override
   String shareAppText(String url) {
-    return 'Prova One Dialer, un\'app Telefono gratuita e senza pubblicità: $url';
+    return 'Prova Prism, un\'app Telefono gratuita e senza pubblicità: $url';
   }
 
   @override
@@ -1487,7 +1487,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get privacyPolicy => 'Informativa sulla privacy';
 
   @override
-  String get aboutOneDialer => 'Informazioni su One Dialer';
+  String get aboutOneDialer => 'Informazioni su Prism';
 
   @override
   String get themeLight => 'Chiaro';
@@ -1512,7 +1512,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get lagSuggestMessage =>
-      'One Dialer va a scatti su questo telefono. Con meno effetti resta fluido. Puoi cambiarlo in Impostazioni › Schermo ed effetti.';
+      'Prism va a scatti su questo telefono. Con meno effetti resta fluido. Puoi cambiarlo in Impostazioni › Schermo ed effetti.';
 
   @override
   String get reduce => 'Riduci';
@@ -1638,7 +1638,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get notifications => 'Notifiche';
 
   @override
-  String get setupTitle => 'Imposta One Dialer come app Telefono predefinita';
+  String get setupTitle => 'Imposta Prism come app Telefono predefinita';
 
   @override
   String get setupBody =>
@@ -1649,7 +1649,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get setupDisclosure =>
-      'One Dialer usa Telefono per effettuare e gestire le chiamate sulle tue SIM, Registro chiamate per Recenti e chiamate perse, Contatti per nomi, foto e ricerca, e Notifiche per chiamate in arrivo, in corso e perse. Chiamate, cronologia e contatti non lasciano mai il telefono. I rapporti sugli arresti anomali (senza dati personali) aiutano a correggere i bug.';
+      'Prism usa Telefono per effettuare e gestire le chiamate sulle tue SIM, Registro chiamate per Recenti e chiamate perse, Contatti per nomi, foto e ricerca, e Notifiche per chiamate in arrivo, in corso e perse. Chiamate, cronologia e contatti non lasciano mai il telefono. I rapporti sugli arresti anomali (senza dati personali) aiutano a correggere i bug.';
 
   @override
   String get installedDirectly => 'Installata direttamente';
@@ -1785,7 +1785,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get developer => 'Sviluppatore';
 
   @override
-  String get joinDiscord => 'Unisciti al Discord di One Dialer';
+  String get joinDiscord => 'Unisciti al Discord di Prism';
 
   @override
   String get joinDiscordSubtitle => 'Aiuto, segnalazioni di bug, idee e novità';
@@ -1836,19 +1836,6 @@ class AppLocalizationsIt extends AppLocalizations {
       'Gli aggiornamenti arrivano da Google Play. Questa copia non è stata installata da Play.';
 
   @override
-  String get notFromPlayTitle => 'Non da Google Play';
-
-  @override
-  String get notFromPlayWarning =>
-      'Questa copia non è stata installata da Google Play, quindi non riceverà aggiornamenti e potrebbe essere stata modificata. Puoi continuare a usarla o scaricare la versione ufficiale dalla beta.';
-
-  @override
-  String get keepUsing => 'Continua a usarla';
-
-  @override
-  String get getOfficialVersion => 'Scarica la versione ufficiale';
-
-  @override
   String get couldNotReachPlay => 'Impossibile raggiungere Google Play';
 
   @override
@@ -1862,7 +1849,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get autoDownloadExplainer =>
-      'Quando One Dialer controlla gli aggiornamenti su Google Play all\'apertura. Gli aggiornamenti si installano solo quando tocchi Scarica e installa.';
+      'Quando Prism controlla gli aggiornamenti su Google Play all\'apertura. Gli aggiornamenti si installano solo quando tocchi Scarica e installa.';
 
   @override
   String get autoUpdateNeverSubtitle =>
@@ -1936,7 +1923,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get recorderUntrusted =>
-      'Il registratore funziona solo con One Dialer da Google Play. Installalo da Play o aggiorna entrambe le app.';
+      'Il registratore funziona solo con Prism da Google Play. Installalo da Play o aggiorna entrambe le app.';
 
   @override
   String get recordingConsentTitle => 'Prima di registrare';
@@ -2003,8 +1990,8 @@ class AppLocalizationsIt extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count registrazioni salvate in Recordings/One Dialer',
-      one: 'Salvata in Recordings/One Dialer',
+      other: '$count registrazioni salvate in Recordings/Prism',
+      one: 'Salvata in Recordings/Prism',
     );
     return '$_temp0';
   }
@@ -2192,7 +2179,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get callBackgroundPhotoBackupNote =>
-      'Le foto sono salvate solo su questo telefono. Per conservarle dopo aver reinstallato One Dialer o su un nuovo telefono,';
+      'Le foto sono salvate solo su questo telefono. Per conservarle dopo aver reinstallato Prism o su un nuovo telefono,';
 
   @override
   String get callBackgroundPhotoBackupLink =>
@@ -2277,7 +2264,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get backupFootnote =>
-      'Impostazioni, chiamata rapida, note e sfondi delle chiamate con le loro foto, in un file che ogni backup sostituisce. Il backup automatico parte quando apri One Dialer o finisce una chiamata.';
+      'Impostazioni, chiamata rapida, note e sfondi delle chiamate con le loro foto, in un file che ogni backup sostituisce. Il backup automatico parte quando apri Prism o finisce una chiamata.';
 
   @override
   String get backedUp => 'Backup eseguito';
@@ -2291,7 +2278,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get importSettingsMessage =>
-      'Impostazioni, chiamata rapida, note e sfondi delle chiamate vengono sostituiti da quelli del file. Poi One Dialer si riavvia.';
+      'Impostazioni, chiamata rapida, note e sfondi delle chiamate vengono sostituiti da quelli del file. Poi Prism si riavvia.';
 
   @override
   String get importSettingsInCall =>
@@ -2299,7 +2286,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get notASettingsFile =>
-      'Questo non è un file di impostazioni di One Dialer';
+      'Questo non è un file di impostazioni di Prism';
 
   @override
   String endHeldCall(String name) {
@@ -2308,7 +2295,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get fullScreenAsk =>
-      'Le chiamate in arrivo compaiono solo nell\'area notifiche. Nella pagina successiva attiva le notifiche a schermo intero per One Dialer. Se risulta già attiva, disattivala e riattivala.';
+      'Le chiamate in arrivo compaiono solo nell\'area notifiche. Nella pagina successiva attiva le notifiche a schermo intero per Prism. Se risulta già attiva, disattivala e riattivala.';
 
   @override
   String get xiaomiPopupsAsk =>
@@ -2653,15 +2640,30 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get unofficialBuildTitle => 'Versione non ufficiale';
+  String get recordingStandby => 'Recording Standby';
 
   @override
-  String get unofficialBuildCredit =>
-      'Basata su One Dialer di Syed Arham Raza, github.com/syedarhamraza/one-dialer';
+  String get savingRecording => 'Saving';
 
   @override
-  String get unofficialBuildNotice =>
-      'Versione non ufficiale. Basata su One Dialer di Syed Arham Raza, github.com/syedarhamraza/one-dialer';
+  String get recorderNotArmedHint =>
+      'Recording needs the recorder armed from a computer first. Open Settings › Call recording for the command.';
+
+  @override
+  String get recorderHelperStoppedHint =>
+      'The recorder stopped (a reboot, or it was closed). Arm it again from a computer to record.';
+
+  @override
+  String get recorderWriteFailed =>
+      'The recorder could not be asked to start. Re-arm it from a computer.';
+
+  @override
+  String get recorderConsentHint =>
+      'Accept the recording notice in Settings › Call recording first.';
+
+  @override
+  String get modifiedBuildNotice =>
+      'Prism is a modified version of One Dialer, not an official build. It is not affiliated with or endorsed by the original author.';
 
   @override
   String mergeAll(String count) {
@@ -2688,7 +2690,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get appLockSubtitle =>
-      'Chiedi impronta, volto o blocco schermo per aprire One Dialer';
+      'Chiedi impronta, volto o blocco schermo per aprire Prism';
 
   @override
   String get appLockNeedsScreenLock =>
@@ -2711,20 +2713,20 @@ class AppLocalizationsIt extends AppLocalizations {
   String get lockAfterFiveMinutes => 'Dopo 5 minuti';
 
   @override
-  String get appLocked => 'One Dialer è bloccato';
+  String get appLocked => 'Prism è bloccato';
 
   @override
   String get unlock => 'Sblocca';
 
   @override
-  String get unlockOneDialer => 'Sblocca One Dialer';
+  String get unlockOneDialer => 'Sblocca Prism';
 
   @override
   String get privateVault => 'Archivio privato';
 
   @override
   String get privateVaultSubtitle =>
-      'Contatti e chiamate visibili solo a One Dialer';
+      'Contatti e chiamate visibili solo a Prism';
 
   @override
   String get unlockPrivateVault => 'Sblocca archivio privato';
@@ -2776,9 +2778,79 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get vaultUninstallNote =>
-      'L\'archivio resta solo su questo telefono, crittografato, e non viene mai incluso nei backup. Disinstallare One Dialer o cancellarne i dati lo elimina: esportalo prima.';
+      'L\'archivio resta solo su questo telefono, crittografato, e non viene mai incluso nei backup. Disinstallare Prism o cancellarne i dati lo elimina: esportalo prima.';
 
   @override
   String get appLockedHint =>
       'Usa impronta, volto o blocco schermo per aprirlo';
+
+  @override
+  String get recorderArmTitle => 'Prism Recorder';
+
+  @override
+  String get recorderArmedStatus => 'Ready. Records both sides of your calls.';
+
+  @override
+  String get recorderArmedTag => 'Armed';
+
+  @override
+  String get recorderNotArmedStatus =>
+      'Not armed. The recorder needs one command from a computer before it can record.';
+
+  @override
+  String get recorderArmHowto =>
+      'Connect the phone by USB, then paste this into a terminal on the computer. Nothing else is needed, and the phone never asks for wireless debugging.';
+
+  @override
+  String get recorderArmComputerLabel => 'From a computer, over USB';
+
+  @override
+  String get recorderArmPhoneLabel =>
+      'From a terminal app on the phone (Termux)';
+
+  @override
+  String get recorderArmEphemeral =>
+      'The recorder stops when the phone restarts, and on this phone it also stops when developer options are turned off. Arm it last, after you have finished changing settings, and leave developer options on while you record.';
+
+  @override
+  String get recorderArmRecheck => 'Check again';
+
+  @override
+  String get copied => 'Copied';
+
+  @override
+  String get recordingMissing =>
+      'That recording\'s file is gone from the phone.';
+
+  @override
+  String recordingPlayFailed(Object reason) {
+    return 'That recording could not be played ($reason). It may still be being written, or the call ended before the file was closed.';
+  }
+
+  @override
+  String recordingsUnreadable(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count recording files could not be read',
+      one: '1 recording file could not be read',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recordingNoAudioTitle => 'Recording attempts with no audio';
+
+  @override
+  String recordingNoAudioBody(Object tried) {
+    return 'The recorder tried $tried and got nothing back, so nothing was saved. The phone is withholding call audio from it.';
+  }
+
+  @override
+  String recordingProblem(Object why) {
+    return 'Not playable: $why';
+  }
+
+  @override
+  String get recorderHelperSaid => 'What the helper said when it stopped';
 }

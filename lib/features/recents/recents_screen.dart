@@ -59,7 +59,6 @@ class _RecentsScreenState extends State<RecentsScreen> {
   CallFilter _filter = CallFilter.all;
 
   /// One Recorder is installed and set up: ⋮ then offers Recordings.
-  bool _hasRecordings = false;
   bool _hideBlocked = true;
   Set<int>? _selected; // call ids; null when not selecting
 
@@ -77,9 +76,6 @@ class _RecentsScreenState extends State<RecentsScreen> {
   @override
   void initState() {
     super.initState();
-    TelecomBridge.instance.getRecorder().then((r) {
-      if (mounted && r != null && r.consented) setState(() => _hasRecordings = true);
-    }, onError: (Object _) {});
     TelecomBridge.instance.getSims().ignore(); // the badges follow TelecomBridge.sims
     DialerPrefs.instance.changes.addListener(_loadPrefs);
     // The call screen saves notes in its own engine; a call being logged is the cue to look.
@@ -140,11 +136,12 @@ class _RecentsScreenState extends State<RecentsScreen> {
       label: _hideBlocked ? context.l10n.showBlockedCalls : context.l10n.hideBlockedCalls,
       onTap: () => DialerPrefs.instance.setHideBlockedCalls(!_hideBlocked),
     ),
-    if (_hasRecordings)
-      OneUIFloatingMenuItem(
-        label: context.l10n.recordings,
-        onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const RecordingsScreen())),
-      ),
+    // Always offered, not only once something is in it: the screen explains its own empty state,
+    // and hiding the entry until a recording exists means he cannot find the feature at all.
+    OneUIFloatingMenuItem(
+      label: context.l10n.recordings,
+      onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const RecordingsScreen())),
+    ),
     OneUIFloatingMenuItem(
       label: context.l10n.settings,
       onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const SettingsScreen())),

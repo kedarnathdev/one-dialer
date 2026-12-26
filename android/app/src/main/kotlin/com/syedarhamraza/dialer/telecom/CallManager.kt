@@ -7,6 +7,7 @@ import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.telecom.Call
+import android.util.Log
 import android.telecom.CallAudioState
 import android.telecom.DisconnectCause
 import android.telecom.TelecomManager
@@ -152,17 +153,8 @@ object CallManager {
             "leftover_same_number" to (first.handle != null && first.handle == trigger.details.handle).toString(),
             "leftover_trigger_state" to stateName(stateOf(trigger)),
         )
-        // Off the main thread: waiting for Firebase to start must never hold up a ringing call.
-        Thread {
-            runCatching {
-                com.syedarhamraza.dialer.DialerApplication.awaitFirebase()
-                val crashlytics = com.google.firebase.crashlytics.FirebaseCrashlytics.getInstance()
-                keys.forEach { (k, v) -> crashlytics.setCustomKey(k, v) }
-                crashlytics.recordException(
-                    LeftoverEndedCall(if (added) "ended call left over when the next call came" else "ended call left over when another call ended"),
-                )
-            } // No Firebase (no google-services.json): nothing to send to.
-        }.start()
+        // No telemetry in this fork: the leftover is logged, not reported.
+        Log.w("OneDialerCallManager", "ended call left over: $keys")
     }
 
     fun onCallAdded(call: Call): String {

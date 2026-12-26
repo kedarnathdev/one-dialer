@@ -2,10 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:permission_handler/permission_handler.dart';
 
-import '../../app/app_info.dart';
 import '../../core/config/app_version.dart';
 import '../../core/prefs/dialer_prefs.dart';
 import '../../core/telecom/call_info.dart';
+import '../../core/recorder/recorder_bridge.dart';
+import '../../core/recorder/recorder_state.dart';
 import '../../core/telecom/telecom_bridge.dart';
 import '../../theme/one_ui_theme.dart';
 import '../../widgets/cos_subpage.dart';
@@ -30,7 +31,6 @@ import '../search/search_screen.dart';
 import 'settings_search.dart';
 import 'software_update_screen.dart';
 import 'privacy_screen.dart';
-import 'support_screen.dart';
 import 'vip_calls_screen.dart';
 import '../../app/layout.dart';
 import '../../l10n/l10n.dart';
@@ -51,7 +51,9 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
   bool _bluetoothNames = true;
 
   /// One Recorder (the sideloaded companion); null when it isn't installed.
-  RecorderInfo? _recorder;
+  RecorderStatus _recorder = const RecorderStatus(state: RecorderState.notArmed);
+  String _autoRecord = 'off';
+  bool _recordConsented = false;
   AppVersion? _version;
 
   /// For the SIM cards row's value (Always SIM 1...).
@@ -109,17 +111,19 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
 
   /// One rebuild for every reply; [all] adds the version, which only changes elsewhere.
   Future<void> _refresh({bool all = false}) async {
-    final (health, bluetoothNames, recorder, version, sims) = await (
-      _telecom.getCallHealth(),
-      Permission.bluetoothConnect.isGranted,
-      _telecom.getRecorder(),
-      all ? AppVersion.current() : Future.value(_version),
-      _telecom.getSims(),
-    ).wait;
+    final health = await _telecom.getCallHealth();
+    final bluetoothNames = await Permission.bluetoothConnect.isGranted;
+    // Our recorder's own state, not the companion's: whether it can record right now.
+    final recorder = await RecorderBridge.instance.status();
+    final version = all ? await AppVersion.current() : _version;
+    final sims = await _telecom.getSims();
+    final callSettings = await _telecom.getCallSettings();
     if (mounted) {
       setState(() {
         _health = health;
         _recorder = recorder;
+        _autoRecord = '${callSettings['autoRecordMode'] ?? 'off'}';
+        _recordConsented = callSettings['recordingConsent'] == true;
         _bluetoothNames = bluetoothNames;
         _version = version;
         _sims = sims;
@@ -175,8 +179,11 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
         _problem(context.l10n.blockingPaused, context.l10n.blockingPausedShort, () => _push(const BlockingScreen())),
       if (_health['vipRing'] == true && (_health['screensCalls'] != true || _health['dndAccess'] != true))
         _problem(context.l10n.vipNeedsAccess, context.l10n.vipNeedsAccessSubtitle, () => _push(const VipCallsScreen())),
-      // Auto-record is on but the companion can't record (its setup was undone).
-      if (_recorder case final r? when r.autoRecordMode != 'off' && r.consented && !r.ready)
+      // Auto-record is on but nothing can record: the helper is not armed, or its setup was undone.
+      if (_autoRecord != 'off' &&
+          _recordConsented &&
+          _recorder.state != RecorderState.armed &&
+          _recorder.state != RecorderState.recording)
         _problem(
           context.l10n.recordingNotSetUp,
           context.l10n.recordingNotSetUpSubtitle,
@@ -216,7 +223,7 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
             context,
             searchKey: _searchKey,
             hint: l10n.searchSettings,
-            results: settingsSearchResults(recorder: _recorder != null, appCallLog: _appCallLog),
+            results: settingsSearchResults(recorder: true, appCallLog: _appCallLog),
           ).then((_) => mounted ? setState(() {}) : null),
         ),
       ),
@@ -245,7 +252,6 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
               onTap: () => _push(const VipCallsScreen()),
             ),
             // Only with One Recorder installed (the sideloaded companion); the Play app can't record alone.
-            if (_recorder != null)
               OneUIGroupItem(
                 title: l10n.callRecording,
                 subtitle: l10n.callRecordingSubtitle,
@@ -339,12 +345,7 @@ class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObse
               ),
               onTap: () => SoftwareUpdateScreen.open(context),
             ),
-            OneUIGroupItem(title: l10n.supportOneDialer, onTap: () => _push(const SupportScreen())),
             OneUIGroupItem(title: l10n.helpFeedback, onTap: () => _push(const HelpFeedbackScreen())),
-            OneUIGroupItem(
-              title: l10n.privacyPolicy,
-              onTap: () => _telecom.openSystemSettings('url:${AppInfo.privacyPolicyUrl}'),
-            ),
             OneUIGroupItem(title: l10n.aboutOneDialer, onTap: () => _push(const AboutScreen())),
           ],
         ),

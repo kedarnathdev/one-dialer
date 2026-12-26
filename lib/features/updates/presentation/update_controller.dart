@@ -57,7 +57,7 @@ class UpdateController extends ChangeNotifier {
   static final UpdateController instance = UpdateController(
     service: PlayUpdateService(),
     settings: DialerPrefs.instance,
-    network: ConnectivityNetworkStatus(),
+    network: AnyNetworkStatus(),
     minCheckDuration: const Duration(milliseconds: 900),
     releaseNotes: fetchReleaseNotes,
   );
