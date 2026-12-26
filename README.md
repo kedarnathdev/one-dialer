@@ -12,7 +12,7 @@ It is licensed under the GNU General Public License v3.0, with the additional te
 
 This repository is a modified version. It is not an official build of One Dialer, and it is not affiliated with or endorsed by the original author. As the upstream trademark terms require, it is not named One Dialer and it does not use One Dialer's name, logo or icons.
 
-The attribution those terms require is kept in the app: **Settings › About Prism** shows "Based on One Dialer by Syed Arham Raza (https://github.com/syedarhamraza/one-dialer)", and the app never hides the notice that it is not an official build.
+The attribution those terms require is kept in the app. **Settings › About Prism** shows "Based on One Dialer by Syed Arham Raza (https://github.com/syedarhamraza/one-dialer)", and under it: "Prism is a modified version of One Dialer, not an official build. It is not affiliated with or endorsed by the original author."
 
 ## What it does
 
