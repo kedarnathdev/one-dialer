@@ -49,7 +49,7 @@ No telemetry, no analytics, and no crash reporting. The release manifest asks fo
 
 That is checked against the built APK rather than claimed. The merged manifest of the APK attached to v0.1.0 has no `android.permission.INTERNET`, and no SMS, storage or location permission either. The app and its recording helper talk through files in the app's own folder rather than a socket, for the same reason.
 
-The permissions it does ask for are the ones a dialer needs: phone and call log, contacts, notifications and full-screen intent for ringing, Bluetooth for audio routing, and the call screening role only if you turn on a blocking rule.
+The permissions it asks for are the ones a dialer needs: phone and call log, contacts, camera for carrier video calls, notifications and full-screen intent for ringing, Bluetooth for audio routing, vibrate and a wake lock for the call screen, the phone's own fingerprint or face prompt for the app lock and the private vault, and the call screening role only if you turn on a blocking rule.
 
 ## Install
 
@@ -57,7 +57,7 @@ Download the APK from [Releases](https://github.com/kedarnathdev/one-dialer/rele
 
 It is debug-signed, so Play Protect will warn you about an unknown developer, and Android will ask you to allow installs from the browser or file manager you downloaded it with. That is expected for this build, not a sign that something is wrong.
 
-Each release lists the sha256 of the APK it attaches. Compare it before installing:
+The release notes list the sha256 of the APK they attach. Compare it before installing:
 
 ```
 sha256sum prism-0.1.0-recording-arm64.apk
@@ -81,4 +81,5 @@ The APK lands in `build/app/outputs/flutter-apk/`. Release builds use the debug 
 - **Debug-signed.** Fine for sideloading, not acceptable for Google Play.
 - **Recording needs developer options on**, and turning them off stops the helper.
 - **Re-arming after a reboot.** The helper does not survive a restart; the app tells you it needs arming again.
+- **If Prism is killed mid-recording, the helper can hold the audio source open** until it exits, because the stop command never arrives. The fix is designed and not built yet.
 - **Tested on one phone only** (Realme, Android 17 / ColorOS). Another phone may refuse the call-audio sources; the app says which source it had to use.
